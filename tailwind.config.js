@@ -8,6 +8,10 @@ export default {
   theme: {
     extend: {
       colors: {
+        fondo: 'rgb(var(--fondo-pagina) / <alpha-value>)',
+        superficie: 'rgb(var(--fondo-superficie) / <alpha-value>)',
+        'superficie-admin': 'rgb(var(--fondo-admin) / <alpha-value>)',
+        profundo: 'rgb(var(--fondo-profundo) / <alpha-value>)',
         kiroku: {
           bg: '#0a0b12',
           sidebar: '#07080d',

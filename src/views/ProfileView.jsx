@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { User, LogIn, UserPlus, Image, Check, AlertTriangle, ChevronDown, ChevronUp, LogOut, Eye, EyeOff } from 'lucide-react';
 import { kirokuApi } from '../services/api';
+import AdminBadge from '../components/common/AdminBadge';
 
 export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout }) {
   const [tab, setTab] = useState('login'); // 'login' or 'registro'
@@ -122,7 +123,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
 
         {!isLoggedIn ? (
           /* LOGIN / REGISTRO */
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col gap-5 shadow-xl">
+          <div className="p-6 sm:p-8 rounded-3xl bg-superficie border border-[#21263d] flex flex-col gap-5 shadow-xl">
             <div className="flex items-center justify-center gap-6 border-b border-[#1b1f33] pb-3">
               <button
                 onClick={() => { setTab('login'); setErrorMsg(''); }}
@@ -159,7 +160,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
                     placeholder="Tu nombre"
-                    className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                    className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
                   />
                 </div>
               )}
@@ -172,7 +173,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="correo@ejemplo.com"
-                  className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                  className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
                 />
               </div>
 
@@ -186,7 +187,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-[#090a10] border border-[#23273e] rounded-xl pl-3 pr-9 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                    className="w-full bg-profundo border border-[#23273e] rounded-xl pl-3 pr-9 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
                   />
                   <button
                     type="button"
@@ -212,13 +213,11 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
           /* USUARIO LOGUEADO */
           <div className="flex flex-col gap-6">
             {/* Tarjeta de perfil centrada con avatar persistente */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col items-center text-center shadow-xl relative">
+            <div className="p-6 sm:p-8 rounded-3xl bg-superficie border border-[#21263d] flex flex-col items-center text-center shadow-xl relative">
               {/* Badge Admin discreto solo si es ADMIN */}
               {user?.rol === 'ADMIN' && (
                 <div className="absolute top-5 right-5">
-                  <span className="px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-amber-400/20 text-amber-400 border border-amber-400/40">
-                    Admin
-                  </span>
+                  <AdminBadge variant="profile" />
                 </div>
               )}
 
@@ -248,7 +247,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
               <span className="text-xs font-semibold text-slate-400 text-center">Opciones de Cuenta</span>
 
               {/* Opción 1: Actualizar Perfil (Nombre) */}
-              <div className="rounded-2xl bg-[#121422] border border-[#21263d] overflow-hidden transition-all shadow-md">
+              <div className="rounded-2xl bg-superficie border border-[#21263d] overflow-hidden transition-all shadow-md">
                 <button
                   type="button"
                   onClick={() => {
@@ -274,7 +273,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                         value={editNombre}
                         onChange={(e) => setEditNombre(e.target.value)}
                         placeholder="Ingresa tu nuevo nombre"
-                        className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                        className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
                       />
                     </div>
                     <div className="flex justify-end gap-2 pt-1">
@@ -298,7 +297,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
               </div>
 
               {/* Opción 2: Agregar o Cambiar Avatar */}
-              <div className="rounded-2xl bg-[#121422] border border-[#21263d] overflow-hidden transition-all shadow-md">
+              <div className="rounded-2xl bg-superficie border border-[#21263d] overflow-hidden transition-all shadow-md">
                 <button
                   type="button"
                   onClick={() => {
@@ -324,11 +323,11 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                         value={editAvatar}
                         onChange={(e) => setEditAvatar(e.target.value)}
                         placeholder="https://ejemplo.com/avatar.jpg"
-                        className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                        className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
                       />
                     </div>
                     {editAvatar.trim() && (
-                      <div className="flex items-center gap-3 p-2 rounded-xl bg-[#090a10] border border-[#1e2338]">
+                      <div className="flex items-center gap-3 p-2 rounded-xl bg-profundo border border-[#1e2338]">
                         <img
                           src={editAvatar.trim()}
                           alt="Vista previa"

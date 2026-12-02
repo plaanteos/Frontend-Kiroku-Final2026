@@ -110,10 +110,10 @@ frontend-grupo-LOTUS/
 │   └── _redirects                # Regla de reescritura SPA para Netlify / Render Static Sites
 ├── src/                          # Código fuente modular de la aplicación React
 │   ├── components/               # Componentes reutilizables organizados por dominio
-│   │   ├── layout/               # Elementos estructurales (Navbar, Sidebar, Footer)
-│   │   ├── common/               # Componentes transversales (Toast, RouteGuard)
-│   │   ├── anime/                # Modales y componentes específicos de series (AnimeDetailModal)
-│   │   └── admin/                # Formularios y modales de gestión (AnimeFormModal, GenerosPatchModal)
+│   │   ├── layout/               # Elementos estructurales y marca (Navbar, Sidebar, Footer, BrandLogo)
+│   │   ├── common/               # Modal, avatar, insignia, estrella, botón de actualización y otros
+│   │   ├── anime/                # Portada, género, ranking y ficha técnica de series
+│   │   └── admin/                # Cabecera, pestañas y modales de gestión
 │   ├── views/                    # Vistas principales de la SPA (rutas de la aplicación)
 │   │   ├── CatalogView.jsx       # Catálogo oficial de animes, filtros combinados y paginador
 │   │   ├── LibraryView.jsx       # Biblioteca personal, tabs por estado y botón +1 capítulo
@@ -124,6 +124,8 @@ frontend-grupo-LOTUS/
 │   │   └── NotFoundView.jsx      # Pantalla 404 para URLs no reconocidas
 │   ├── services/
 │   │   └── api.js                # Cliente HTTP centralizado (fetch, JWT Bearer y manejo de 401)
+│   ├── hooks/                    # Lógica de navegación, sesión, biblioteca y administración
+│   ├── utils/                    # Funciones compartidas de búsqueda y autores de reseñas
 │   ├── App.jsx                   # Orquestador liviano de rutas, modal y estado global
 │   ├── main.jsx                  # Punto de entrada de React 18 (renderizado en #root)
 │   └── index.css                 # Importación de Tailwind CSS y tipografía Plus Jakarta Sans
@@ -135,6 +137,40 @@ frontend-grupo-LOTUS/
 ├── vite.config.js                # Configuración de Vite y del plugin de React
 └── README.md                     # Documentación técnica completa del proyecto
 ```
+
+### Reutilización de componentes y lógica
+
+`App.jsx` utiliza los hooks de `src/hooks` una sola vez y pasa los datos y acciones a las vistas. Esto mantiene compartidos la sesión y la biblioteca, en lugar de crear una copia de su estado en cada pantalla.
+
+### Cambios visuales rápidos
+
+En `src/index.css`, dentro de `:root`, están los valores compartidos. Cada color se escribe como tres números RGB separados por espacios:
+
+| Variable | Qué modifica | Ejemplo |
+| --- | --- | --- |
+| `--fondo-pagina` | Fondo principal de la aplicación | `30 41 59` |
+| `--fondo-superficie` | Fondo habitual de tarjetas y paneles | `30 41 59` |
+| `--fondo-admin` | Fondo de los paneles de administración | `30 41 59` |
+| `--fondo-profundo` | Fondo oscuro de campos, menú lateral y otras zonas | `15 23 42` |
+| `--portada-ajuste` | Cómo se adapta la imagen de portada al espacio disponible | `contain` muestra la imagen completa; `cover` recorta para llenar el espacio |
+| `--rating-star-color` | Color de las estrellas de puntuación | `silver` |
+
+Por ejemplo, cambiar `--fondo-pagina: 8 9 15;` por `--fondo-pagina: 30 41 59;` modifica el fondo sin editar las vistas. Las clases de Tailwind `bg-fondo`, `bg-superficie`, `bg-superficie-admin` y `bg-profundo` usan esos valores. Los botones, estados, acentos y bordes tienen colores propios y no cambian con estas variables.
+
+Las portadas del catálogo, ficha, biblioteca, ranking y administración usan `AnimeCover`. El tamaño y la forma de cada presentación permanecen definidos en la vista correspondiente; `--portada-ajuste` controla el encuadre de todas ellas. Los avatares, el logo y la imagen 404 son imágenes diferentes y no usan ese ajuste.
+
+Para mostrar una estrella, importar `RatingStar` desde `src/components/common/RatingStar.jsx`: usar `<RatingStar />` para el símbolo o `<RatingStar icon className="w-3 h-3" />` para el icono. Para cambiar el color de todas estas estrellas, reemplazar `initial` en `--rating-star-color` de `src/index.css` por un color, por ejemplo `silver`. El valor inicial conserva los colores originales de cada contexto. Las opciones del selector nativo utilizan la constante de texto `RATING_STAR` y heredan el color del selector, ya que no admiten estilos separados para la estrella.
+
+Otros componentes reutilizables:
+
+- `AnimeCover`: portada con imagen alternativa o la opción de ocultarla si falla.
+- `GenreBadge`, `UserAvatar` y `AdminBadge`: etiquetas y avatares con variantes según el contexto.
+- `Modal`: estructura compartida para las ventanas de detalle y administración; el cierre al tocar el fondo es opcional.
+- `RefreshButton`, `RankingList` y `BrandLogo`: botón de actualización, lista de ranking y marca.
+
+Los componentes se importan en las vistas donde se usan; sus datos y acciones se reciben mediante propiedades. Para comprobar sus variantes y comportamientos, ejecutar `node --test tests/components.test.js` desde la carpeta del frontend.
+
+El panel de administración se organiza por sección: `AdminView` coordina las pestañas, `AdminAnimePanel`, `AdminGenresPanel` y `AdminUsersPanel` dibujan cada sección y los hooks `useAdminAnime`, `useAdminGenres` y `useAdminUsers` gestionan sus datos y acciones. Los hooks permanecen activos al cambiar de pestaña para conservar los formularios y filtros.
 
 ---
 

@@ -1,5 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Filter, Star, Plus, Check, ChevronLeft, ChevronRight, ExternalLink, RefreshCw, AlertTriangle, X } from 'lucide-react';
+import { Search, Filter, Plus, Check, ChevronLeft, ChevronRight, ExternalLink, RefreshCw, AlertTriangle, X } from 'lucide-react';
+import RatingStar from '../components/common/RatingStar';
+import AnimeCover from '../components/anime/AnimeCover';
+import GenreBadge from '../components/anime/GenreBadge';
 import { kirokuApi, generosService } from '../services/api';
 
 export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToast, onOpenDetail }) {
@@ -41,11 +44,11 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
   }, []);
 
   // Cargar animes con filtros combinados (GET /api/animes)
-  const cargarCatalogo = async (page = 1) => {
+  const cargarCatalogo = async (page = 1, search = buscar) => {
     setLoading(true);
     setErrorMsg('');
     const params = new URLSearchParams();
-    if (buscar.trim()) params.append('buscar', buscar.trim());
+    if (search.trim()) params.append('buscar', search.trim());
     if (genero && genero !== 'Todos') params.append('genero', genero);
     if (estado) params.append('estado', estado);
     if (anio) params.append('anio', anio);
@@ -79,24 +82,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
 
   const handleClearSearch = () => {
     setBuscar('');
-    const params = new URLSearchParams();
-    if (genero && genero !== 'Todos') params.append('genero', genero);
-    if (estado) params.append('estado', estado);
-    if (anio) params.append('anio', anio);
-    if (orden) params.append('orden', orden);
-    params.append('pagina', 1);
-    params.append('limite', 10);
-    setLoading(true);
-    kirokuApi.getAnimes(params.toString())
-      .then(res => {
-        if (res?.animes) {
-          setAnimes(res.animes);
-          setTotal(res.total || 0);
-          setPagina(res.pagina || 1);
-          setTotalPaginas(res.totalPaginas || 1);
-        }
-      })
-      .finally(() => setLoading(false));
+    cargarCatalogo(1, '');
   };
 
   return (
@@ -112,9 +98,9 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
       </div>
 
       {/* Filter and Query Bar */}
-      <form onSubmit={handleSearchSubmit} className="p-5 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col gap-4">
+      <form onSubmit={handleSearchSubmit} className="p-5 rounded-3xl bg-superficie border border-[#21263d] flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex-1 min-w-[220px] flex items-center bg-[#090a10] border border-[#23273e] focus-within:border-purple-500 rounded-xl px-3 py-2 text-xs">
+          <div className="flex-1 min-w-[220px] flex items-center bg-profundo border border-[#23273e] focus-within:border-purple-500 rounded-xl px-3 py-2 text-xs">
             <Search className="w-4 h-4 text-slate-400 mr-2 flex-shrink-0" />
             <input
               type="text"
@@ -154,7 +140,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
             <select
               value={genero}
               onChange={(e) => setGenero(e.target.value)}
-              className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
             >
               <option value="">Todos los géneros</option>
               {listaGeneros.map(g => (
@@ -169,7 +155,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
             <select
               value={estado}
               onChange={(e) => setEstado(e.target.value)}
-              className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
             >
               <option value="">Todos los estados</option>
               <option value="Finalizado">Finalizado</option>
@@ -188,7 +174,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
               value={anio}
               onChange={(e) => setAnio(e.target.value)}
               placeholder="Ej: 2023"
-              className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
             />
           </div>
 
@@ -198,7 +184,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
             <select
               value={orden}
               onChange={(e) => setOrden(e.target.value)}
-              className="bg-[#090a10] border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
+              className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none"
             >
               <option value="recientes">Más recientes</option>
               <option value="calificacion">Mejor calificados</option>
@@ -238,23 +224,19 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
           return (
             <div
               key={anime._id}
-              className="p-3 rounded-2xl bg-[#121422] border border-[#21263d] hover:border-purple-500/40 transition-all flex flex-col justify-between gap-3 group"
+              className="p-3 rounded-2xl bg-superficie border border-[#21263d] hover:border-purple-500/40 transition-all flex flex-col justify-between gap-3 group"
             >
               {/* Poster */}
-              <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-[#090a10]">
-                <img
-                  src={anime.imagenPortada}
-                  alt={anime.titulo}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+              <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-profundo">
+                <AnimeCover
+                  anime={anime}
+                  className="w-full h-full group-hover:scale-105 transition-transform"
                   loading="lazy"
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://placehold.co/300x450/121422/a855f7?text=Sin+Portada";
-                  }}
+                  placeholderSize="300x450"
                 />
 
                 <div className="absolute top-2 left-2 flex items-center gap-1 bg-black/80 px-2 py-0.5 rounded-md text-[11px] font-bold text-amber-400 border border-[#2a304e]">
-                  <Star className="w-3 h-3 fill-amber-400" />
+                  <RatingStar icon className="w-3 h-3" />
                   <span>{anime.calificacionPromedio || 0}</span>
                 </div>
 
@@ -273,12 +255,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
                 <div className="flex flex-wrap gap-1 max-h-12 overflow-hidden">
                   {Array.isArray(anime.generos) && anime.generos.length > 0 ? (
                     anime.generos.map((g) => (
-                      <span
-                        key={g}
-                        className="px-1.5 py-0.2 rounded-md bg-[#1a1d2e] text-[9px] font-medium text-purple-300 border border-[#2b314e]"
-                      >
-                        {g}
-                      </span>
+                      <GenreBadge key={g} variant="catalog">{g}</GenreBadge>
                     ))
                   ) : (
                     <span className="text-[10px] text-slate-500">Sin géneros</span>
@@ -321,7 +298,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
       </div>
 
       {animes.length === 0 && !loading && (
-        <div className="p-12 text-center rounded-3xl bg-[#121422] border border-[#21263d] text-slate-400 text-xs">
+        <div className="p-12 text-center rounded-3xl bg-superficie border border-[#21263d] text-slate-400 text-xs">
           No se encontraron animes con los filtros seleccionados.
         </div>
       )}
@@ -332,7 +309,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
           <button
             onClick={() => cargarCatalogo(pagina - 1)}
             disabled={pagina <= 1}
-            className="px-3.5 py-1.5 rounded-xl bg-[#121422] hover:bg-[#1a1d2e] border border-[#21263d] text-xs font-semibold text-slate-300 disabled:opacity-30 flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl bg-superficie hover:bg-[#1a1d2e] border border-[#21263d] text-xs font-semibold text-slate-300 disabled:opacity-30 flex items-center gap-1 transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
             <span>Anterior</span>
@@ -343,7 +320,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
           <button
             onClick={() => cargarCatalogo(pagina + 1)}
             disabled={pagina >= totalPaginas}
-            className="px-3.5 py-1.5 rounded-xl bg-[#121422] hover:bg-[#1a1d2e] border border-[#21263d] text-xs font-semibold text-slate-300 disabled:opacity-30 flex items-center gap-1 transition-colors cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl bg-superficie hover:bg-[#1a1d2e] border border-[#21263d] text-xs font-semibold text-slate-300 disabled:opacity-30 flex items-center gap-1 transition-colors cursor-pointer"
           >
             <span>Siguiente</span>
             <ChevronRight className="w-4 h-4" />

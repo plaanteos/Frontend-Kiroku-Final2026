@@ -14,7 +14,7 @@ export default function RouteGuard({ user, requiredRole = 'ADMIN', children, onR
   }
 
   return (
-    <div className="p-8 sm:p-12 text-center rounded-3xl bg-[#121422] border border-rose-900/40 flex flex-col items-center gap-4 max-w-lg mx-auto my-12 shadow-2xl">
+    <div className="p-8 sm:p-12 text-center rounded-3xl bg-superficie border border-rose-900/40 flex flex-col items-center gap-4 max-w-lg mx-auto my-12 shadow-2xl">
       <div className="w-12 h-12 rounded-2xl bg-rose-950/60 border border-rose-800/40 flex items-center justify-center text-rose-400 shadow-md">
         <ShieldAlert className="w-6 h-6" />
       </div>

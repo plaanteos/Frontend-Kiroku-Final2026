@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { MessageSquare, Star, Send, Trash2, Edit, ShieldAlert, ShieldCheck, Crown } from 'lucide-react';
+import { MessageSquare, Send, Trash2, Edit, ShieldAlert, ShieldCheck } from 'lucide-react';
+import RatingStar, { RATING_STAR } from '../components/common/RatingStar';
+import UserAvatar from '../components/common/UserAvatar';
+import AdminBadge from '../components/common/AdminBadge';
+import { isAdminReviewAuthor, sameReviewAuthor } from '../utils/reviewAuthor';
 import { kirokuApi } from '../services/api';
 
 export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
@@ -143,7 +147,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
       </div>
 
       {/* Select Anime to inspect */}
-      <div className="p-5 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-3xl bg-superficie border border-[#21263d] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1">
           <label className="text-xs font-bold text-white">Seleccionar Anime para ver o publicar reseñas:</label>
           <span className="text-[11px] text-slate-400">Elige un título de la lista</span>
@@ -152,11 +156,11 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
         <select
           value={selectedAnimeId}
           onChange={(e) => setSelectedAnimeId(e.target.value)}
-          className="bg-[#090a10] border border-[#23273e] text-xs font-semibold text-white rounded-xl px-4 py-2.5 focus:outline-none focus:border-purple-500 w-full sm:w-80"
+          className="bg-profundo border border-[#23273e] text-xs font-semibold text-white rounded-xl px-4 py-2.5 focus:outline-none focus:border-purple-500 w-full sm:w-80"
         >
           {animes.map((a) => (
             <option key={a._id} value={a._id}>
-              {a.titulo} ({a.calificacionPromedio || 0} ★)
+              {a.titulo} ({a.calificacionPromedio || 0} {RATING_STAR})
             </option>
           ))}
         </select>
@@ -164,7 +168,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Create Review Form */}
-        <div className="lg:col-span-5 p-6 rounded-3xl bg-[#121422] border border-[#21263d] flex flex-col gap-4">
+        <div className="lg:col-span-5 p-6 rounded-3xl bg-superficie border border-[#21263d] flex flex-col gap-4">
           <div className="flex items-center justify-between border-b border-[#1b1f33] pb-3">
             <h2 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <MessageSquare className="w-4 h-4 text-purple-400" />
@@ -184,7 +188,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
               <div className="flex items-center justify-between text-xs">
                 <span className="font-semibold text-slate-300">Calificación (1 al 10):</span>
                 <span className="font-black text-amber-400 text-sm flex items-center gap-1">
-                  <Star className="w-3.5 h-3.5 fill-amber-400" />
+                  <RatingStar icon className="w-3.5 h-3.5" />
                   {calificacion} / 10
                 </span>
               </div>
@@ -208,7 +212,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                 value={texto}
                 onChange={(e) => setTexto(e.target.value)}
                 placeholder="Escribe tu análisis sobre la animación, trama y desarrollo (máx 2000 car)..."
-                className="bg-[#090a10] border border-[#23273e] rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 resize-none"
+                className="bg-profundo border border-[#23273e] rounded-xl p-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 resize-none"
               />
             </div>
 
@@ -218,7 +222,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                 type="checkbox"
                 checked={spoiler}
                 onChange={(e) => setSpoiler(e.target.checked)}
-                className="rounded bg-[#090a10] border-slate-700 text-purple-600 focus:ring-0"
+                className="rounded bg-profundo border-slate-700 text-purple-600 focus:ring-0"
               />
               <span>Advertir que esta reseña contiene spoilers</span>
             </label>
@@ -248,18 +252,11 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
           <div className="flex flex-col gap-3">
             {reviews.map((rev) => {
               const autor = rev.usuario_id || {};
-              const esAutor = token && (
-                (autor._id && user?.id && String(autor._id) === String(user?.id)) ||
-                autor.nombre === user?.name
-              );
+              const esAutor = token && sameReviewAuthor(autor, user);
               const puedeEliminar = esAutor || user?.rol === 'ADMIN';
               const isEditingThis = editingReviewId === rev._id;
 
-              // Comprueba rol ADMIN, o si el autor es "Administrador", o si el usuario actual es ADMIN
-              const esAdmin = autor.rol === 'ADMIN' 
-                || autor.nombre === 'Administrador' 
-                || autor.nombre?.toLowerCase().includes('admin')
-                || (user?.rol === 'ADMIN' && (autor._id === user?.id || autor.nombre === user?.name));
+              const esAdmin = isAdminReviewAuthor(autor, user);
 
               // Avatar guardado del autor (o mi propio avatar si soy yo el autor y lo acabo de cambiar)
               const avatarSrc = (esAutor && user?.avatar) ? user.avatar : autor.avatar;
@@ -270,45 +267,17 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                   className={`p-4 rounded-2xl transition-all flex flex-col justify-between gap-3 ${
                     esAdmin
                       ? 'border-2 border-amber-400/80 bg-gradient-to-r from-amber-950/30 via-[#181512] to-[#121422] shadow-lg shadow-amber-950/30'
-                      : 'border border-[#21263d] bg-[#121422]'
+                      : 'border border-[#21263d] bg-superficie'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      {/* Avatar del autor: si tiene imagen la muestra */}
-                      {avatarSrc ? (
-                        <img
-                          src={avatarSrc}
-                          alt={autor.nombre || 'Avatar'}
-                          className={`w-10 h-10 rounded-full object-cover shadow-md ${
-                            esAdmin ? 'border-2 border-amber-400 ring-2 ring-amber-400/20' : 'border border-purple-500/40'
-                          }`}
-                          onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
-                      ) : (
-                        <div
-                          className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs ${
-                            esAdmin
-                              ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/30'
-                              : 'bg-purple-900/60 border border-purple-500/40 text-purple-200'
-                          }`}
-                        >
-                          {(autor.nombre || 'U').substring(0, 2).toUpperCase()}
-                        </div>
-                      )}
+                      <UserAvatar src={avatarSrc} name={autor.nombre} isAdmin={esAdmin} />
 
                       <div>
                         <div className="flex items-center gap-2">
                           <h4 className="text-xs font-bold text-white">{autor.nombre || 'Usuario'}</h4>
-                          {/* Badge de ADMIN dorado destacado */}
-                          {esAdmin && (
-                            <span className="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/50 text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-sm">
-                              <Crown className="w-2.5 h-2.5 text-amber-400" />
-                              <span>Admin</span>
-                            </span>
-                          )}
+                          {esAdmin && <AdminBadge />}
                         </div>
                         <span className="text-[10px] text-slate-500">
                           {new Date(rev.createdAt).toLocaleDateString()}
@@ -322,7 +291,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                           ? 'bg-amber-400/20 border border-amber-400/50 text-amber-300 font-extrabold'
                           : 'bg-[#252818] border border-[#484e27] text-lime-400'
                       }`}>
-                        {rev.calificacion} / 10 ★
+                        {rev.calificacion} / 10 <RatingStar />
                       </div>
 
                       {!isEditingThis && (esAutor || puedeEliminar) && (
@@ -355,7 +324,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                     <form onSubmit={handleSaveEdit} className="flex flex-col gap-3 pt-2 border-t border-[#1b1f33]">
                       <div className="flex items-center justify-between text-xs">
                         <span className="text-slate-300">Modificar Calificación:</span>
-                        <span className="font-bold text-amber-400">{editCalificacion} / 10 ★</span>
+                        <span className="font-bold text-amber-400">{editCalificacion} / 10 <RatingStar /></span>
                       </div>
                       <input
                         type="range"
@@ -372,7 +341,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                         maxLength={2000}
                         value={editTexto}
                         onChange={(e) => setEditTexto(e.target.value)}
-                        className="bg-[#090a10] border border-[#23273e] rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-purple-500 resize-none"
+                        className="bg-profundo border border-[#23273e] rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-purple-500 resize-none"
                       />
 
                       <label className="flex items-center gap-2 text-xs text-slate-300">
@@ -380,7 +349,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                           type="checkbox"
                           checked={editSpoiler}
                           onChange={(e) => setEditSpoiler(e.target.checked)}
-                          className="rounded bg-[#090a10]"
+                          className="rounded bg-profundo"
                         />
                         <span>Contiene spoilers</span>
                       </label>
@@ -426,7 +395,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
             })}
 
             {reviews.length === 0 && !loadingReviews && (
-              <div className="p-8 text-center rounded-2xl bg-[#121422] border border-[#21263d] text-slate-500 text-xs">
+              <div className="p-8 text-center rounded-2xl bg-superficie border border-[#21263d] text-slate-500 text-xs">
                 Este anime aún no tiene opiniones publicadas. ¡Sé el primero en calificarlo!
               </div>
             )}

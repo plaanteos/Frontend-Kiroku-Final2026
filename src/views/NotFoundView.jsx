@@ -4,7 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 export default function NotFoundView({ pathname = '', onGoHome }) {
   return (
     <div className="flex-1 flex flex-col items-center justify-center py-12 px-4 text-center">
-      <div className="p-8 sm:p-12 rounded-3xl bg-[#121422] border border-[#21263d] max-w-lg w-full flex flex-col items-center gap-6 shadow-2xl">
+      <div className="p-8 sm:p-12 rounded-3xl bg-superficie border border-[#21263d] max-w-lg w-full flex flex-col items-center gap-6 shadow-2xl">
         {/* GIF de Sasuke bailando (404) desde public/ */}
         <div className="w-full flex justify-center">
           <img
@@ -21,7 +21,7 @@ export default function NotFoundView({ pathname = '', onGoHome }) {
             Parece que te perdiste en el camino ninja. La dirección que ingresaste no existe en Kiroku.
           </p>
           {pathname && (
-            <span className="text-[11px] font-mono text-purple-400 bg-[#090a10] px-3 py-1.5 rounded-xl border border-[#1e2338] mt-2 inline-block break-all">
+            <span className="text-[11px] font-mono text-purple-400 bg-profundo px-3 py-1.5 rounded-xl border border-[#1e2338] mt-2 inline-block break-all">
               Ruta no válida: {pathname}
             </span>
           )}

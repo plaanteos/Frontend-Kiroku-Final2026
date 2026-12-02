@@ -1,5 +1,12 @@
 import React from 'react';
-import { Star, Plus, Check, X, MessageSquare, Crown } from 'lucide-react';
+import { Plus, Check, X, MessageSquare } from 'lucide-react';
+import RatingStar from '../common/RatingStar';
+import UserAvatar from '../common/UserAvatar';
+import AdminBadge from '../common/AdminBadge';
+import Modal from '../common/Modal';
+import AnimeCover from './AnimeCover';
+import GenreBadge from './GenreBadge';
+import { isAdminReviewAuthor, sameUserId } from '../../utils/reviewAuthor';
 
 /**
  * Modal con ficha técnica detallada y reseñas de un anime
@@ -17,25 +24,18 @@ export default function AnimeDetailModal({
   if (!isOpen || !anime) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-sm"
-      onClick={onClose}
+    <Modal
+      overlayClassName="p-3 sm:p-4"
+      onBackdropClick={onClose}
+      className="bg-superficie border border-[#272d47] rounded-3xl max-w-2xl w-full p-5 sm:p-6 flex flex-col gap-5 shadow-2xl relative max-h-[90vh] overflow-y-auto"
     >
-      <div
-        className="bg-[#121422] border border-[#272d47] rounded-3xl max-w-2xl w-full p-5 sm:p-6 flex flex-col gap-5 shadow-2xl relative max-h-[90vh] overflow-y-auto"
-        onClick={(e) => e.stopPropagation()}
-      >
         {/* Header con portada y título */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3 sm:gap-4">
-            <img
-              src={anime.imagenPortada}
-              alt={anime.titulo}
-              referrerPolicy="no-referrer"
-              className="w-14 sm:w-16 h-20 sm:h-24 rounded-xl object-cover bg-[#090a10] shadow-md flex-shrink-0"
-              onError={(e) => {
-                e.currentTarget.src = "https://placehold.co/150x200/121422/a855f7?text=Sin+Portada";
-              }}
+            <AnimeCover
+              anime={anime}
+              className="w-14 sm:w-16 h-20 sm:h-24 rounded-xl bg-profundo shadow-md flex-shrink-0"
+              placeholderSize="150x200"
             />
             <div>
               <h3 className="text-base sm:text-lg font-black text-white leading-tight">
@@ -45,8 +45,8 @@ export default function AnimeDetailModal({
                 <p className="text-xs text-slate-400 italic mt-0.5">{anime.tituloOriginal}</p>
               )}
               <div className="flex items-center gap-2 text-xs font-bold text-amber-400 mt-1">
-                <Star className="w-3.5 h-3.5 fill-amber-400" />
-                <span>{anime.calificacionPromedio || 0} ★</span>
+                <RatingStar icon className="w-3.5 h-3.5" />
+                <span>{anime.calificacionPromedio || 0} <RatingStar /></span>
                 <span className="text-slate-500 font-normal">({anime.totalResenas || 0} reseñas)</span>
               </div>
             </div>
@@ -63,17 +63,17 @@ export default function AnimeDetailModal({
 
         {/* Ficha técnica resumida */}
         <div className="grid grid-cols-3 gap-2 text-center text-xs">
-          <div className="p-2 rounded-xl bg-[#090a10] border border-[#1e2338]">
+          <div className="p-2 rounded-xl bg-profundo border border-[#1e2338]">
             <span className="text-[10px] text-slate-500 uppercase block">Episodios</span>
             <span className="font-bold text-white">
               {anime.totalEpisodios > 0 ? anime.totalEpisodios : 'Continuo'}
             </span>
           </div>
-          <div className="p-2 rounded-xl bg-[#090a10] border border-[#1e2338]">
+          <div className="p-2 rounded-xl bg-profundo border border-[#1e2338]">
             <span className="text-[10px] text-slate-500 uppercase block">Estado</span>
             <span className="font-bold text-purple-300 truncate block">{anime.estadoEmision}</span>
           </div>
-          <div className="p-2 rounded-xl bg-[#090a10] border border-[#1e2338]">
+          <div className="p-2 rounded-xl bg-profundo border border-[#1e2338]">
             <span className="text-[10px] text-slate-500 uppercase block">Año</span>
             <span className="font-bold text-white">{anime.anioEstreno || '—'}</span>
           </div>
@@ -82,16 +82,14 @@ export default function AnimeDetailModal({
         {/* Géneros */}
         <div className="flex flex-wrap gap-1.5">
           {Array.isArray(anime.generos) && anime.generos.map((g) => (
-            <span key={g} className="px-2.5 py-0.5 rounded-lg bg-[#1a1d2e] text-[11px] font-semibold text-purple-300 border border-[#2b314e]">
-              {g}
-            </span>
+            <GenreBadge key={g}>{g}</GenreBadge>
           ))}
         </div>
 
         {/* Sinopsis */}
         <div>
           <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Sinopsis</span>
-          <p className="text-xs text-slate-300 leading-relaxed bg-[#090a10] p-3 rounded-xl border border-[#1e2338]">
+          <p className="text-xs text-slate-300 leading-relaxed bg-profundo p-3 rounded-xl border border-[#1e2338]">
             {anime.sinopsis || 'Sin sinopsis disponible.'}
           </p>
         </div>
@@ -121,12 +119,9 @@ export default function AnimeDetailModal({
           <div className="max-h-48 overflow-y-auto flex flex-col gap-2">
             {reviews.map((r) => {
               const autor = r.usuario_id || {};
-              const esAdmin = autor.rol === 'ADMIN' 
-                || autor.nombre === 'Administrador' 
-                || autor.nombre?.toLowerCase().includes('admin')
-                || (user?.rol === 'ADMIN' && (String(autor._id) === String(user?.id) || autor.nombre === user?.name));
+              const esAdmin = isAdminReviewAuthor(autor, user);
 
-              const avatarSrc = (String(autor._id) === String(user?.id) && user?.avatar) ? user.avatar : autor.avatar;
+              const avatarSrc = (sameUserId(autor._id, user?.id) && user?.avatar) ? user.avatar : autor.avatar;
 
               return (
                 <div
@@ -134,43 +129,26 @@ export default function AnimeDetailModal({
                   className={`p-3 rounded-xl text-xs transition-all flex flex-col gap-1.5 ${
                     esAdmin
                       ? 'border-2 border-amber-400/80 bg-gradient-to-r from-amber-950/25 via-[#181512] to-[#121422] shadow-md shadow-amber-950/20'
-                      : 'border border-[#1e2338] bg-[#090a10]'
+                      : 'border border-[#1e2338] bg-profundo'
                   }`}
                 >
                   <div className="flex items-center justify-between text-[11px]">
                     <div className="flex items-center gap-2">
-                      {avatarSrc ? (
-                        <img
-                          src={avatarSrc}
-                          alt={autor.nombre || 'Avatar'}
-                          referrerPolicy="no-referrer"
-                          className={`w-6 h-6 rounded-full object-cover ${
-                            esAdmin ? 'border-2 border-amber-400' : 'border border-purple-500/40'
-                          }`}
-                          onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                        />
-                      ) : (
-                        <div
-                          className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] ${
-                            esAdmin ? 'bg-amber-400 text-slate-950 font-black' : 'bg-purple-900 text-purple-200'
-                          }`}
-                        >
-                          {(autor.nombre || 'U').substring(0, 2).toUpperCase()}
-                        </div>
-                      )}
+                      <UserAvatar
+                        src={avatarSrc}
+                        name={autor.nombre}
+                        isAdmin={esAdmin}
+                        variant="compact"
+                        referrerPolicy="no-referrer"
+                      />
 
                       <span className="font-bold text-white flex items-center gap-1.5">
                         <span>{autor.nombre || 'Usuario'}</span>
-                        {esAdmin && (
-                          <span className="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[9px] font-black uppercase flex items-center gap-0.5 border border-amber-400/40">
-                            <Crown className="w-2 h-2 text-amber-400" />
-                            <span>Admin</span>
-                          </span>
-                        )}
+                        {esAdmin && <AdminBadge variant="compact" />}
                       </span>
                     </div>
 
-                    <span className="font-bold text-amber-400">{r.calificacion} / 10 ★</span>
+                    <span className="font-bold text-amber-400">{r.calificacion} / 10 <RatingStar /></span>
                   </div>
 
                   {r.spoiler && (
@@ -185,7 +163,7 @@ export default function AnimeDetailModal({
             })}
 
             {reviews.length === 0 && (
-              <p className="text-xs text-slate-500 text-center py-4 bg-[#090a10] rounded-xl border border-[#1e2338]">
+              <p className="text-xs text-slate-500 text-center py-4 bg-profundo rounded-xl border border-[#1e2338]">
                 Aún no hay reseñas registradas para este anime. ¡Sé el primero en compartir tu opinión!
               </p>
             )}
@@ -213,7 +191,6 @@ export default function AnimeDetailModal({
             Cerrar
           </button>
         </div>
-      </div>
-    </div>
+    </Modal>
   );
 }

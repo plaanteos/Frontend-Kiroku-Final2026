@@ -2,10 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  .anime-cover {
+    object-fit: var(--portada-ajuste);
+  }
+
+  .rating-star {
+    color: var(--rating-star-color, currentColor);
+  }
+
+  .rating-star-icon {
+    color: var(--rating-star-color, #fbbf24);
+    fill: currentColor;
+  }
+}
+
 @layer base {
+  :root {
+    --fondo-pagina: 8 9 15;
+    --fondo-superficie: 18 20 34;
+    --fondo-admin: 17 19 31;
+    --fondo-profundo: 9 10 16;
+    --portada-ajuste: cover;
+    --rating-star-color: initial;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #08090f;
+    background-color: rgb(var(--fondo-pagina));
     color: #f1f5f9;
   }
 
@@ -15,7 +39,7 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #090a10;
+    background: rgb(var(--fondo-profundo));
   }
   ::-webkit-scrollbar-thumb {
     background: #1e2235;
