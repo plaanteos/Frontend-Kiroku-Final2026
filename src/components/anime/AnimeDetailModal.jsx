@@ -72,7 +72,7 @@ export default function AnimeDetailModal({
           </div>
           <div className="p-2 rounded-xl bg-profundo border border-[#1e2338]">
             <span className="text-[10px] text-slate-500 uppercase block">Estado</span>
-            <span className="font-bold text-purple-300 truncate block">{anime.estadoEmision}</span>
+            <span className="font-bold text-blue-300 truncate block">{anime.estadoEmision}</span>
           </div>
           <div className="p-2 rounded-xl bg-profundo border border-[#1e2338]">
             <span className="text-[10px] text-slate-500 uppercase block">Año</span>
@@ -102,13 +102,13 @@ export default function AnimeDetailModal({
               Reseñas de la Comunidad
             </span>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-purple-400 font-semibold">{reviews.length} registradas</span>
+              <span className="text-[10px] text-blue-400 font-semibold">{reviews.length} registradas</span>
               <button
                 onClick={() => {
                   onClose();
                   onNavigateToReviews(anime._id);
                 }}
-                className="text-[10px] text-purple-300 hover:text-white font-bold flex items-center gap-1 bg-purple-900/50 hover:bg-purple-800/60 border border-purple-700/50 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+                className="text-[10px] text-blue-300 hover:text-white font-bold flex items-center gap-1 bg-blue-900/50 hover:bg-blue-800/60 border border-blue-700/50 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
                 title="Ir a publicar reseña para este anime"
               >
                 <MessageSquare className="w-3 h-3" />
@@ -129,7 +129,7 @@ export default function AnimeDetailModal({
                   key={r._id}
                   className={`p-3 rounded-xl text-xs transition-all flex flex-col gap-1.5 ${
                     esAdmin
-                      ? 'border-2 border-amber-400/80 bg-gradient-to-r from-amber-950/25 via-[#181512] to-[#121422] shadow-md shadow-amber-950/20'
+                      ? 'border-2 border-sky-400/80 bg-gradient-to-r from-sky-950/25 via-[#141d2e] to-[#121422] shadow-md shadow-sky-950/20'
                       : 'border border-[#1e2338] bg-profundo'
                   }`}
                 >

@@ -35,7 +35,7 @@ export default function LibraryButton({ isAdded, onAdd, variant = 'catalog' }) {
       variant={isAdded ? 'success' : style.available}
       className={`${style.base} ${
         isAdded ? 'font-bold opacity-90 cursor-default' : 'cursor-pointer'
-      } ${variant === 'detail' && !isAdded ? 'shadow-lg shadow-purple-600/30' : ''}`}
+      } ${variant === 'detail' && !isAdded ? 'shadow-lg shadow-blue-600/30' : ''}`}
     >
       <Icon className={style.icon} />
       <span>{isAdded ? style.added : style.add}</span>

@@ -62,7 +62,7 @@ test('la portada usa la alternativa solicitada y evita repetir errores', () => {
   const target = { src: anime.imagenPortada, style: {} };
 
   image.props.onError({ currentTarget: target });
-  assert.equal(target.src, 'https://placehold.co/300x450/121422/a855f7?text=Sin+Portada');
+  assert.equal(target.src, 'https://placehold.co/300x450/0f172a/60a5fa?text=Sin+Portada');
   image.props.onError({ currentTarget: target });
   assert.equal(target.style.display, 'none');
 
@@ -81,7 +81,7 @@ test('el avatar mantiene las variantes de imagen e iniciales y la insignia de ad
     name: 'Ana', isAdmin: true, variant: 'compact',
   }));
   assert.match(initials, /AN/);
-  assert.match(initials, /bg-amber-400/);
+  assert.match(initials, /bg-sky-400/);
 
   const image = renderToStaticMarkup(React.createElement(UserAvatar, {
     src: 'https://example.test/avatar.png', name: 'Ana', variant: 'review',
@@ -288,8 +288,8 @@ test('el botón compartido conserva sus variantes, tipo y acción', () => {
   const button = Button({ type: 'submit', variant: 'warning', disabled: true, onClick: () => { calls += 1; } });
   assert.equal(button.props.type, 'submit');
   assert.equal(button.props.disabled, true);
-  assert.match(button.props.className, /bg-amber-400/);
+  assert.match(button.props.className, /bg-sky-400/);
   button.props.onClick();
   assert.equal(calls, 1);
-  assert.match(Button({}).props.className, /bg-purple-600/);
+  assert.match(Button({}).props.className, /bg-blue-600/);
 });

@@ -52,7 +52,7 @@ export default function App() {
   const isAlreadyInLibrary = selectedAnime ? !!libraryMap[String(selectedAnime._id)] : false;
 
   return (
-    <div className="min-h-screen flex bg-fondo text-slate-100 font-sans selection:bg-purple-600 selection:text-white">
+    <div className="app-background min-h-screen flex bg-fondo text-slate-100 font-sans selection:bg-blue-600 selection:text-white">
       {/* Sidebar Navigation */}
       <Sidebar
         isOpen={isSidebarOpen}

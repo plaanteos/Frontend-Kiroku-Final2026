@@ -152,10 +152,11 @@ En `src/index.css`, dentro de `:root`, están los valores compartidos. Cada colo
 | `--fondo-superficie` | Fondo habitual de tarjetas y paneles | `30 41 59` |
 | `--fondo-admin` | Fondo de los paneles de administración | `30 41 59` |
 | `--fondo-profundo` | Fondo oscuro de campos, menú lateral y otras zonas | `15 23 42` |
+| `--brillo-azul` y `--brillo-celeste` | Colores de los brillos suaves sobre el fondo principal | `59 130 246` |
 | `--portada-ajuste` | Cómo se adapta la imagen de portada al espacio disponible | `contain` muestra la imagen completa; `cover` recorta para llenar el espacio |
 | `--rating-star-color` | Color compartido de las estrellas y los números de puntuación | `silver` |
 
-Por ejemplo, cambiar `--fondo-pagina: 8 9 15;` por `--fondo-pagina: 30 41 59;` modifica el fondo sin editar las vistas. Las clases de Tailwind `bg-fondo`, `bg-superficie`, `bg-superficie-admin` y `bg-profundo` usan esos valores. Los botones, estados, acentos y bordes tienen colores propios y no cambian con estas variables.
+Por ejemplo, cambiar `--fondo-pagina: 15 23 42;` por `--fondo-pagina: 30 41 59;` modifica el fondo sin editar las vistas. Las clases de Tailwind `bg-fondo`, `bg-superficie`, `bg-superficie-admin` y `bg-profundo` usan esos valores. Los botones, estados, acentos y bordes tienen colores propios y no cambian con estas variables.
 
 Las portadas del catálogo, ficha, biblioteca, ranking y administración usan `AnimeCover`. El tamaño y la forma de cada presentación permanecen definidos en la vista correspondiente; `--portada-ajuste` controla el encuadre de todas ellas. Los avatares, el logo y la imagen 404 son imágenes diferentes y no usan ese ajuste.
 

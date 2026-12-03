@@ -130,7 +130,7 @@ Existen dos roles en el sistema:
   - Importar animes automáticamente desde la API externa de MyAnimeList/Jikan.
   - Crear, renombrar y eliminar géneros oficiales de la taxonomía.
   - Listar usuarios, ascender/degradar roles (`STD` ↔ `ADMIN`) y eliminar cuentas.
-  - Moderar reseñas comunitarias (eliminar cualquier reseña inapropiada con badge dorado distintivo).
+  - Moderar reseñas comunitarias (eliminar cualquier reseña inapropiada con badge distintivo).
 
 ### Protección de Rutas (Client-Side Route Guard)
 En `App.jsx`, la ruta `/admin` cuenta con validación estricta:
@@ -309,7 +309,7 @@ Durante la auditoría exhaustiva del repositorio se identificaron y subsanaron l
 2. **Demostración en vivo sugerida:**
    - Iniciar en modo incógnito (Invitado) para mostrar el catálogo y filtros.
    - Iniciar sesión como usuario `STD`: agregar un anime a la biblioteca, usar el botón `+1 Cap` y dejar una reseña con spoiler.
-   - Iniciar sesión como `ADMIN`: mostrar cómo se activa el "Panel Admin" en dorado, crear un género, gestionar un anime y mostrar el badge dorado de moderación.
+   - Iniciar sesión como `ADMIN`: mostrar cómo se activa el "Panel Admin", crear un género, gestionar un anime y mostrar el badge de moderación.
 3. **Mención al trabajo en equipo:** Destacar cómo la arquitectura desacoplada y la capa `api.js` permitieron que cada integrante avance en su módulo sin bloquear al resto.
 
 ---

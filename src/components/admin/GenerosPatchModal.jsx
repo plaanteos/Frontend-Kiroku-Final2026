@@ -15,7 +15,7 @@ export default function GenerosPatchModal({
   if (!anime) return null;
 
   return (
-    <Modal className="bg-superficie-admin border border-amber-400/40 rounded-2xl max-w-md w-full p-6 flex flex-col gap-4 shadow-2xl">
+    <Modal className="bg-superficie-admin border border-sky-400/40 rounded-2xl max-w-md w-full p-6 flex flex-col gap-4 shadow-2xl">
         <div className="flex items-center justify-between">
           <h3 className="text-base font-bold text-white">
             Sumar géneros a "{anime.titulo}"
@@ -46,7 +46,7 @@ export default function GenerosPatchModal({
                   yaLoTiene
                     ? 'bg-[#181a2b] text-slate-600 cursor-not-allowed'
                     : isSelected
-                    ? 'bg-amber-400 text-slate-950 font-bold'
+                    ? 'bg-sky-400 text-slate-950 font-bold'
                     : 'bg-[#181a2b] text-slate-300 hover:text-white'
                 }`}
               >
@@ -66,7 +66,7 @@ export default function GenerosPatchModal({
           <button
             onClick={onSubmit}
             disabled={selectedGeneros.length === 0}
-            className="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs cursor-pointer disabled:opacity-40"
+            className="px-5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs cursor-pointer disabled:opacity-40"
           >
             Guardar ({selectedGeneros.length})
           </button>

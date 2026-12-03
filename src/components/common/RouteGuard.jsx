@@ -15,13 +15,13 @@ export default function RouteGuard({ user, requiredRole = 'ADMIN', children, onR
   }
 
   return (
-    <div className="p-8 sm:p-12 text-center rounded-3xl bg-superficie border border-rose-900/40 flex flex-col items-center gap-4 max-w-lg mx-auto my-12 shadow-2xl">
-      <div className="w-12 h-12 rounded-2xl bg-rose-950/60 border border-rose-800/40 flex items-center justify-center text-rose-400 shadow-md">
+    <div className="p-8 sm:p-12 text-center rounded-3xl bg-superficie border border-sky-900/40 flex flex-col items-center gap-4 max-w-lg mx-auto my-12 shadow-2xl">
+      <div className="w-12 h-12 rounded-2xl bg-sky-950/60 border border-sky-800/40 flex items-center justify-center text-sky-400 shadow-md">
         <ShieldAlert className="w-6 h-6" />
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-rose-400">
+        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-400">
           Error 403 Forbidden
         </span>
         <h2 className="text-lg font-bold text-white">Acceso Restringido</h2>
@@ -32,7 +32,7 @@ export default function RouteGuard({ user, requiredRole = 'ADMIN', children, onR
 
       <Button
         onClick={onRedirect}
-        className="mt-2 px-6 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-purple-600/30"
+        className="mt-2 px-6 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-blue-600/30"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Volver al Catálogo</span>

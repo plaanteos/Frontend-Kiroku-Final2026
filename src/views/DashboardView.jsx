@@ -64,7 +64,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
-            <BarChart3 className="w-7 h-7 text-purple-400" />
+            <BarChart3 className="w-7 h-7 text-blue-400" />
             <span>Dashboard y Estadísticas</span>
           </h1>
           <p className="text-xs text-slate-400 mt-1">
@@ -82,14 +82,14 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
             <span>Mi Rendimiento Personal</span>
           </h2>
           {!isLoggedIn && (
-            <span className="text-[11px] text-amber-400">Inicia sesión para registrar tu progreso</span>
+            <span className="text-[11px] text-sky-400">Inicia sesión para registrar tu progreso</span>
           )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Episodios vistos */}
           <div className="p-4 rounded-2xl bg-superficie border border-[#21263d] flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-800/40 flex items-center justify-center text-purple-400">
+            <div className="w-10 h-10 rounded-xl bg-blue-950/60 border border-blue-800/40 flex items-center justify-center text-blue-400">
               <CheckCircle className="w-5 h-5" />
             </div>
             <div>
@@ -102,7 +102,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
 
           {/* Horas vistas (fórmula: episodios * 24 / 60) */}
           <div className="p-4 rounded-2xl bg-superficie border border-[#21263d] flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-lime-950/60 border border-lime-800/40 flex items-center justify-center text-lime-400">
+            <div className="w-10 h-10 rounded-xl bg-slate-950/60 border border-slate-800/40 flex items-center justify-center text-slate-400">
               <Clock className="w-5 h-5" />
             </div>
             <div>
@@ -143,10 +143,10 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
                 {personalStats.generosFavoritos.map((g) => (
                   <span
                     key={g.genero}
-                    className="px-3 py-1 rounded-xl bg-[#1a1d2e] border border-[#272d47] text-xs font-medium text-purple-300 flex items-center gap-2"
+                    className="px-3 py-1 rounded-xl bg-[#1a1d2e] border border-[#272d47] text-xs font-medium text-blue-300 flex items-center gap-2"
                   >
                     <span>{g.genero}</span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-purple-900/60 text-[10px] text-white">
+                    <span className="px-1.5 py-0.2 rounded-full bg-blue-900/60 text-[10px] text-white">
                       {g.cantidad} animes
                     </span>
                   </span>
@@ -165,7 +165,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
       <div className="flex flex-col gap-4">
         <div className="border-b border-[#1b1f33] pb-2">
           <h2 className="text-sm font-bold text-white flex items-center gap-2">
-            <Trophy className="w-4 h-4 text-amber-400" />
+            <Trophy className="w-4 h-4 text-sky-400" />
             <span>Rankings de la Comunidad</span>
           </h2>
         </div>
@@ -189,12 +189,12 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
           <RankingList
             title="Top Más Populares en Bibliotecas"
             description="Por total de seguidores"
-            icon={<Flame className="w-3.5 h-3.5 text-rose-500" />}
+            icon={<Flame className="w-3.5 h-3.5 text-sky-500" />}
             items={rankings.masSeguidos}
             emptyMessage="Aún no hay seguimientos en bibliotecas para calcular el ranking."
             onOpenDetail={onOpenDetail}
             renderValue={(anime) => (
-              <span className="text-xs font-bold text-purple-400">
+              <span className="text-xs font-bold text-blue-400">
                 {(anime.seguidores ?? anime.totalSeguidores ?? 0)} {(anime.seguidores ?? anime.totalSeguidores ?? 0) === 1 ? 'seguidor' : 'seguidores'}
               </span>
             )}

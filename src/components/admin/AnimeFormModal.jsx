@@ -41,7 +41,7 @@ export default function AnimeFormModal({
               value={animeForm.titulo}
               onChange={(e) => setAnimeForm({ ...animeForm, titulo: e.target.value })}
               placeholder="Ej: Death Note"
-              className="bg-profundo border border-[#23273e] focus:border-purple-500 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
+              className="bg-profundo border border-[#23273e] focus:border-blue-500 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
             />
           </div>
 
@@ -59,7 +59,7 @@ export default function AnimeFormModal({
                     onClick={() => onToggleGenero(g.nombre)}
                     className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-purple-600 text-white font-bold'
+                        ? 'bg-blue-600 text-white font-bold'
                         : 'bg-[#181a2b] text-slate-400 hover:text-white'
                     }`}
                   >

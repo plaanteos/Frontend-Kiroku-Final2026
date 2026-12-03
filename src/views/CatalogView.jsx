@@ -101,7 +101,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
       {/* Filter and Query Bar */}
       <form onSubmit={handleSearchSubmit} className="p-5 rounded-3xl bg-superficie border border-[#21263d] flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex-1 min-w-[220px] flex items-center bg-profundo border border-[#23273e] focus-within:border-purple-500 rounded-xl px-3 py-2 text-xs">
+          <div className="flex-1 min-w-[220px] flex items-center bg-profundo border border-[#23273e] focus-within:border-blue-500 rounded-xl px-3 py-2 text-xs">
             <Search className="w-4 h-4 text-slate-400 mr-2 flex-shrink-0" />
             <input
               type="text"
@@ -136,7 +136,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
           <div className="flex flex-col gap-1">
             <label className="text-[11px] text-slate-500 font-semibold flex items-center justify-between">
               <span>Género</span>
-              {cargandoGeneros && <span className="text-[10px] text-purple-400">cargando...</span>}
+              {cargandoGeneros && <span className="text-[10px] text-blue-400">cargando...</span>}
             </label>
             <select
               value={genero}
@@ -202,7 +202,7 @@ export default function CatalogView({ libraryMap = {}, onAddToLibrary, onShowToa
       <div className="flex items-center justify-between text-xs text-slate-400">
         <span>Mostrando <strong>{animes.length}</strong> de <strong>{total}</strong> series encontradas</span>
         {loading && (
-          <span className="text-purple-400 font-medium flex items-center gap-1.5 animate-pulse">
+          <span className="text-blue-400 font-medium flex items-center gap-1.5 animate-pulse">
             <RefreshCw className="w-3.5 h-3.5 animate-spin" />
             <span>Cargando catálogo...</span>
           </span>

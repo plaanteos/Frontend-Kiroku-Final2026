@@ -11,7 +11,7 @@ export default function NotFoundView({ pathname = '', onGoHome }) {
           <img
             src="/404-sasuke.gif"
             alt="Sasuke Bailando 404"
-            className="w-56 sm:w-64 h-auto rounded-2xl object-cover shadow-2xl border border-purple-500/30"
+            className="w-56 sm:w-64 h-auto rounded-2xl object-cover shadow-2xl border border-blue-500/30"
           />
         </div>
 
@@ -22,7 +22,7 @@ export default function NotFoundView({ pathname = '', onGoHome }) {
             Parece que te perdiste en el camino ninja. La dirección que ingresaste no existe en Kiroku.
           </p>
           {pathname && (
-            <span className="text-[11px] font-mono text-purple-400 bg-profundo px-3 py-1.5 rounded-xl border border-[#1e2338] mt-2 inline-block break-all">
+            <span className="text-[11px] font-mono text-blue-400 bg-profundo px-3 py-1.5 rounded-xl border border-[#1e2338] mt-2 inline-block break-all">
               Ruta no válida: {pathname}
             </span>
           )}
@@ -31,7 +31,7 @@ export default function NotFoundView({ pathname = '', onGoHome }) {
         {/* Action button */}
         <Button
           onClick={onGoHome}
-          className="w-full sm:w-auto px-8 py-2.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-lg shadow-purple-600/30"
+          className="w-full sm:w-auto px-8 py-2.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-lg shadow-blue-600/30"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Volver al Catálogo</span>

@@ -9,7 +9,7 @@ export default function Navbar({ isSidebarOpen, onToggleSidebar, onNavChange, us
         {/* Botón para desplegar / ocultar el menú lateral */}
         <button
           onClick={onToggleSidebar}
-          className="p-2 rounded-xl bg-superficie border border-[#21263d] hover:border-purple-500 text-slate-300 hover:text-white transition-colors cursor-pointer"
+          className="p-2 rounded-xl bg-superficie border border-[#21263d] hover:border-blue-500 text-slate-300 hover:text-white transition-colors cursor-pointer"
           title={isSidebarOpen ? "Ocultar menú lateral" : "Mostrar menú lateral"}
         >
           <Menu className="w-5 h-5" />
@@ -32,7 +32,7 @@ export default function Navbar({ isSidebarOpen, onToggleSidebar, onNavChange, us
         {user?.avatar && (
           <div
             onClick={() => onNavChange('perfil')}
-            className="w-8 h-8 rounded-full overflow-hidden border border-purple-500/50 cursor-pointer shadow-md hover:scale-105 transition-transform"
+            className="w-8 h-8 rounded-full overflow-hidden border border-blue-500/50 cursor-pointer shadow-md hover:scale-105 transition-transform"
             title={`Perfil de ${user.name || 'usuario'}`}
           >
             <img

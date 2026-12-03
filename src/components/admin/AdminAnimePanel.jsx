@@ -18,7 +18,7 @@ export default function AdminAnimePanel({ state }) {
       <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-superficie-admin border border-[#1e2338]">
         <Button
           onClick={handleOpenCreate}
-          className="px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-lg shadow-purple-600/25 transition-all cursor-pointer"
+          className="px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-lg shadow-blue-600/25 transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Crear Serie</span>
@@ -31,7 +31,7 @@ export default function AdminAnimePanel({ state }) {
             value={importQuery}
             onChange={(e) => setImportQuery(e.target.value)}
             placeholder="Nombre o ID MyAnimeList..."
-            className="bg-profundo border border-[#23273e] focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none w-64 transition-colors"
+            className="bg-profundo border border-[#23273e] focus:border-sky-400 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none w-64 transition-colors"
           />
           <Button
             type="submit"
@@ -107,7 +107,7 @@ export default function AdminAnimePanel({ state }) {
                     <div className="flex items-center justify-end gap-1.5">
                       <button
                         onClick={() => openPatchModal(a)}
-                        className="px-2.5 py-1.5 rounded-lg bg-[#181a2b] hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-[11px] font-semibold transition-colors cursor-pointer border border-amber-400/30"
+                        className="px-2.5 py-1.5 rounded-lg bg-[#181a2b] hover:bg-sky-400 hover:text-slate-950 text-sky-300 text-[11px] font-semibold transition-colors cursor-pointer border border-sky-400/30"
                         title="Anexar géneros"
                       >
                         +Género
@@ -123,7 +123,7 @@ export default function AdminAnimePanel({ state }) {
 
                       <button
                         onClick={() => handleDeleteAnime(a._id, a.titulo)}
-                        className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-950/20 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg text-slate-500 hover:text-sky-400 hover:bg-sky-950/20 transition-colors cursor-pointer"
                         title="Eliminar serie"
                       >
                         <Trash2 className="w-3.5 h-3.5" />

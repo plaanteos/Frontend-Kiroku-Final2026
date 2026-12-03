@@ -108,7 +108,7 @@ Cambiar solo el `label` del menú cambia el texto visible, **no** la URL.
 En [`src/index.css`](../src/index.css), dentro de `:root`, buscar:
 
 ```css
---fondo-pagina: 8 9 15;
+--fondo-pagina: 15 23 42;
 ```
 
 Por ejemplo, para probar un azul grisáceo:
@@ -126,6 +126,7 @@ Otras variables cercanas:
 | `--fondo-superficie` | Fondo habitual de tarjetas y paneles. |
 | `--fondo-admin` | Fondo de los paneles de administración. |
 | `--fondo-profundo` | Fondo oscuro de campos, menú lateral y otras zonas. |
+| `--brillo-azul` y `--brillo-celeste` | Colores de los brillos del fondo principal. |
 
 **Importante:** no todos los colores de la aplicación dependen de estas variables. Los botones de acción compartidos tienen variantes en `src/components/common/Button.jsx`; otros bordes y estados conservan estilos propios.
 
@@ -134,7 +135,7 @@ Otras variables cercanas:
 En `src/index.css`, dentro de `:root`, buscar:
 
 ```css
---rating-star-color: #fbbf24;
+--rating-star-color: #cbd5e1;
 ```
 
 Para probar estrellas plateadas:
@@ -204,7 +205,7 @@ Abrir [`src/components/layout/Footer.jsx`](../src/components/layout/Footer.jsx) 
 
 ### G. Cambiar el color de las etiquetas de género
 
-Abrir [`src/components/anime/GenreBadge.jsx`](../src/components/anime/GenreBadge.jsx). La clase compartida `text-purple-300` controla el color del texto de las etiquetas que usan ese componente. Por ejemplo, probar `text-blue-300`.
+Abrir [`src/components/anime/GenreBadge.jsx`](../src/components/anime/GenreBadge.jsx). La clase compartida `text-blue-300` controla el color del texto de las etiquetas que usan ese componente. Por ejemplo, probar `text-slate-200`.
 
 Las variantes `catalog`, `detail` y `table` definen diferencias de tamaño y fondo según dónde aparece la etiqueta.
 

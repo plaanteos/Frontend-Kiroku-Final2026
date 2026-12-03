@@ -8,7 +8,7 @@ export default function AnimeCover({
   referrerPolicy = 'no-referrer',
   ...imageProps
 }) {
-  const placeholder = `https://placehold.co/${placeholderSize}/121422/a855f7?text=Sin+Portada`;
+  const placeholder = `https://placehold.co/${placeholderSize}/0f172a/60a5fa?text=Sin+Portada`;
 
   const handleError = (event) => {
     const image = event.currentTarget;

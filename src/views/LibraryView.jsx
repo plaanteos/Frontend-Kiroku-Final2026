@@ -90,14 +90,14 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
   if (!token) {
     return (
       <div className="p-12 text-center rounded-3xl bg-superficie border border-[#21263d] flex flex-col items-center gap-3">
-        <BookOpen className="w-10 h-10 text-purple-400" />
+        <BookOpen className="w-10 h-10 text-blue-400" />
         <h2 className="text-base font-bold text-white">Inicia sesión para gestionar tu biblioteca</h2>
         <p className="text-xs text-slate-400 max-w-md">
           Guarda tus animes favoritos, marca tu progreso capítulo a capítulo y sincroniza tus historias. Ve a la sección "Mi Perfil" para ingresar con tus credenciales.
         </p>
         <Button
           onClick={() => onNavigate && onNavigate('perfil')}
-          className="mt-2 px-6 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-purple-600/30"
+          className="mt-2 px-6 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-blue-600/30"
         >
           <LogIn className="w-4 h-4" />
           <span>Iniciar Sesión</span>
@@ -132,7 +132,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
               onClick={() => setActiveTab(tab)}
               className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
+                  ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
                   : 'text-slate-400 hover:text-white hover:bg-superficie'
               }`}
             >
@@ -152,7 +152,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
           return (
             <div
               key={item._id}
-              className="p-4 rounded-2xl bg-superficie border border-[#21263d] hover:border-purple-500/30 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
+              className="p-4 rounded-2xl bg-superficie border border-[#21263d] hover:border-blue-500/30 transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4"
             >
               {/* Anime info */}
               <div className="flex items-center gap-3.5 min-w-[240px]">
@@ -192,7 +192,7 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
                 <div className="w-full bg-[#1b1f33] h-2 rounded-full overflow-hidden">
                   <div
                     style={{ width: `${percent}%` }}
-                    className="bg-purple-500 h-full rounded-full transition-all"
+                    className="bg-blue-500 h-full rounded-full transition-all"
                   />
                 </div>
               </div>
@@ -222,14 +222,14 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
               <div className="flex items-center gap-1">
                 <button
                   onClick={() => onOpenReviewModal && onOpenReviewModal(anime._id)}
-                  className="p-2 rounded-lg text-slate-400 hover:text-purple-300 hover:bg-purple-950/30 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg text-slate-400 hover:text-blue-300 hover:bg-blue-950/30 transition-colors cursor-pointer"
                   title="Ver o escribir reseña de este anime"
                 >
                   <MessageSquare className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => handleDelete(item)}
-                  className="p-2 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-950/20 transition-colors cursor-pointer"
+                  className="p-2 rounded-lg text-slate-500 hover:text-sky-400 hover:bg-sky-950/20 transition-colors cursor-pointer"
                   title="Eliminar de mi biblioteca"
                 >
                   <Trash2 className="w-4 h-4" />

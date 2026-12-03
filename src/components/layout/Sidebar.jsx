@@ -76,11 +76,11 @@ export default function Sidebar({ isOpen = true, onClose, activeNav = 'catalogo'
                     }}
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-purple-900/40 text-white border border-purple-500/40 shadow-sm'
+                        ? 'bg-blue-900/40 text-white border border-blue-500/40 shadow-sm'
                         : 'text-slate-400 hover:text-slate-200 hover:bg-superficie'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-purple-400' : 'text-slate-400'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-blue-400' : 'text-slate-400'}`} />
                     <span className="text-xs font-semibold">{item.label}</span>
                   </button>
                 );
@@ -95,11 +95,11 @@ export default function Sidebar({ isOpen = true, onClose, activeNav = 'catalogo'
                   }}
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer mt-2 ${
                     activeNav === 'admin'
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm'
-                      : 'text-amber-400/90 hover:text-amber-300 hover:bg-superficie border border-amber-500/20'
+                      ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40 shadow-sm'
+                      : 'text-sky-400/90 hover:text-sky-300 hover:bg-superficie border border-sky-500/20'
                   }`}
                 >
-                  <ShieldCheck className="w-4 h-4 text-amber-400" />
+                  <ShieldCheck className="w-4 h-4 text-sky-400" />
                   <span className="text-xs font-bold">Panel Admin</span>
                 </button>
               )}
@@ -115,7 +115,7 @@ export default function Sidebar({ isOpen = true, onClose, activeNav = 'catalogo'
                 onLogout();
                 if (window.innerWidth < 1024 && onClose) onClose();
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-rose-950/40 hover:bg-rose-900/60 border border-rose-800/40 text-xs font-semibold text-rose-300 transition-colors cursor-pointer shadow-md"
+              className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-sky-950/40 hover:bg-sky-900/60 border border-sky-800/40 text-xs font-semibold text-sky-300 transition-colors cursor-pointer shadow-md"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Cerrar Sesión</span>

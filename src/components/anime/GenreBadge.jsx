@@ -7,5 +7,5 @@ const variants = {
 };
 
 export default function GenreBadge({ children, variant = 'detail' }) {
-  return <span className={`text-purple-300 ${variants[variant]}`}>{children}</span>;
+  return <span className={`text-blue-300 ${variants[variant]}`}>{children}</span>;
 }

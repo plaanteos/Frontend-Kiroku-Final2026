@@ -30,7 +30,7 @@ export default function RankingList({ title, description, icon, items, emptyMess
                   referrerPolicy={null}
                 />
               )}
-              <span className="text-xs font-semibold text-white hover:text-purple-300 transition-colors">
+              <span className="text-xs font-semibold text-white hover:text-blue-300 transition-colors">
                 {anime.titulo}
               </span>
             </div>

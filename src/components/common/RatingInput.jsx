@@ -22,7 +22,7 @@ export default function RatingInput({ value, onChange, editing = false }) {
         max="10"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className={`w-full accent-purple-500${editing ? '' : ' cursor-pointer'}`}
+        className={`w-full accent-blue-500${editing ? '' : ' cursor-pointer'}`}
       />
     </>
   );

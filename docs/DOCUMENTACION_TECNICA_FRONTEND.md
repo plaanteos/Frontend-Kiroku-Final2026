@@ -165,7 +165,7 @@ frontend-grupo-LOTUS/
 * **Control de Acceso basado en Roles (RBAC):**
   - **Edición:** Reservada de forma exclusiva al autor original de la reseña.
   - **Eliminación:** Permitida al autor de la reseña o a un usuario con rol `ADMIN` (moderación comunitaria).
-* **Destaque Visual de Administradores:** Las reseñas escritas por usuarios administradores se destacan con borde dorado, gradiente cálido y una insignia (*badge*) de corona dorada.
+* **Destaque Visual de Administradores:** Las reseñas escritas por usuarios administradores se destacan con borde y gradiente azules y una insignia (*badge*) de corona.
 
 ### 5.5. Módulo de Analítica y Rankings
 * **Métricas Personales (MongoDB Aggregation Pipelines):**

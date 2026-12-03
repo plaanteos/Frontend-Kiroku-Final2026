@@ -130,7 +130,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
               <button
                 onClick={() => { setTab('login'); setErrorMsg(''); }}
                 className={`text-xs font-bold pb-2 transition-colors cursor-pointer ${
-                  tab === 'login' ? 'text-purple-400 border-b-2 border-purple-500' : 'text-slate-400 hover:text-white'
+                  tab === 'login' ? 'text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 Iniciar Sesión
@@ -138,7 +138,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
               <button
                 onClick={() => { setTab('registro'); setErrorMsg(''); }}
                 className={`text-xs font-bold pb-2 transition-colors cursor-pointer ${
-                  tab === 'registro' ? 'text-purple-400 border-b-2 border-purple-500' : 'text-slate-400 hover:text-white'
+                  tab === 'registro' ? 'text-blue-400 border-b-2 border-blue-500' : 'text-slate-400 hover:text-white'
                 }`}
               >
                 Registrarse
@@ -157,7 +157,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
                     placeholder="Tu nombre"
-                    className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                    className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
                   />
                 </div>
               )}
@@ -170,7 +170,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="correo@ejemplo.com"
-                  className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                  className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -184,7 +184,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-profundo border border-[#23273e] rounded-xl pl-3 pr-9 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                    className="w-full bg-profundo border border-[#23273e] rounded-xl pl-3 pr-9 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
                   />
                   <button
                     type="button"
@@ -219,7 +219,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
               )}
 
               {/* Avatar: si tiene URL válida muestra la imagen, si no muestra iniciales */}
-              <div className="w-20 h-20 rounded-full bg-purple-900/80 border-2 border-purple-500/40 flex items-center justify-center text-xl font-bold text-purple-200 overflow-hidden shadow-lg">
+              <div className="w-20 h-20 rounded-full bg-blue-900/80 border-2 border-blue-500/40 flex items-center justify-center text-xl font-bold text-blue-200 overflow-hidden shadow-lg">
                 {user?.avatar && !avatarImgError ? (
                   <img
                     src={user.avatar}
@@ -254,7 +254,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                   className="w-full p-4 flex items-center justify-between text-left text-xs font-semibold text-slate-200 hover:bg-[#181a2b] transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <User className="w-4 h-4 text-purple-400" />
+                    <User className="w-4 h-4 text-blue-400" />
                     <span>Actualizar perfil</span>
                   </div>
                   {abrirActualizarNombre ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
@@ -270,7 +270,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                         value={editNombre}
                         onChange={(e) => setEditNombre(e.target.value)}
                         placeholder="Ingresa tu nuevo nombre"
-                        className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                        className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
                       />
                     </div>
                     <div className="flex justify-end gap-2 pt-1">
@@ -304,7 +304,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                   className="w-full p-4 flex items-center justify-between text-left text-xs font-semibold text-slate-200 hover:bg-[#181a2b] transition-colors cursor-pointer"
                 >
                   <div className="flex items-center gap-3">
-                    <Image className="w-4 h-4 text-purple-400" />
+                    <Image className="w-4 h-4 text-blue-400" />
                     <span>{user?.avatar ? 'Cambiar imagen de avatar' : 'Agregar avatar'}</span>
                   </div>
                   {abrirAgregarAvatar ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
@@ -320,7 +320,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                         value={editAvatar}
                         onChange={(e) => setEditAvatar(e.target.value)}
                         placeholder="https://ejemplo.com/avatar.jpg"
-                        className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500"
+                        className="bg-profundo border border-[#23273e] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500"
                       />
                     </div>
                     {editAvatar.trim() && (
@@ -328,7 +328,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                         <img
                           src={editAvatar.trim()}
                           alt="Vista previa"
-                          className="w-9 h-9 rounded-full object-cover border border-purple-500/40"
+                          className="w-9 h-9 rounded-full object-cover border border-blue-500/40"
                           onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                         <span className="text-[11px] text-slate-400">Vista previa del avatar</span>
@@ -358,10 +358,10 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                 <button
                   type="button"
                   onClick={onLogout}
-                  className="w-full p-4 rounded-2xl bg-rose-950/20 hover:bg-rose-950/40 border border-rose-900/30 flex items-center justify-between text-left text-xs font-semibold text-rose-300 transition-colors cursor-pointer shadow-md"
+                  className="w-full p-4 rounded-2xl bg-sky-950/20 hover:bg-sky-950/40 border border-sky-900/30 flex items-center justify-between text-left text-xs font-semibold text-sky-300 transition-colors cursor-pointer shadow-md"
                 >
                   <div className="flex items-center gap-3">
-                    <LogOut className="w-4 h-4 text-rose-400" />
+                    <LogOut className="w-4 h-4 text-sky-400" />
                     <span>Cerrar sesión de mi cuenta</span>
                   </div>
                 </button>

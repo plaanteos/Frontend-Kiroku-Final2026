@@ -28,12 +28,12 @@ export default function AdminGenresPanel({ state }) {
             value={nuevoGeneroNombre}
             onChange={(e) => setNuevoGeneroNombre(e.target.value)}
             placeholder="Nombre oficial (ej: Isekai, Cyberpunk, Mecha)..."
-            className="bg-profundo border border-[#23273e] focus:border-amber-400 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none flex-1 min-w-[260px] transition-colors"
+            className="bg-profundo border border-[#23273e] focus:border-sky-400 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none flex-1 min-w-[260px] transition-colors"
           />
           <button
             type="submit"
             disabled={creandoGenero}
-            className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer shadow-md"
+            className="px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all disabled:opacity-50 cursor-pointer shadow-md"
           >
             {creandoGenero ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
             <span>Crear Género</span>
@@ -67,12 +67,12 @@ export default function AdminGenresPanel({ state }) {
                     type="text"
                     value={nombreEditado}
                     onChange={(e) => setNombreEditado(e.target.value)}
-                    className="bg-profundo border border-amber-400 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none w-full"
+                    className="bg-profundo border border-sky-400 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none w-full"
                     autoFocus
                   />
                   <button
                     onClick={() => handleRenombrarGenero(g._id)}
-                    className="p-1.5 rounded-lg bg-lime-400 text-slate-950 hover:bg-lime-300 cursor-pointer"
+                    className="p-1.5 rounded-lg bg-slate-400 text-slate-950 hover:bg-slate-300 cursor-pointer"
                     title="Guardar nombre"
                   >
                     <Check className="w-3.5 h-3.5" />
@@ -106,7 +106,7 @@ export default function AdminGenresPanel({ state }) {
 
                 <button
                   onClick={() => handleEliminarGenero(g)}
-                  className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-950/20 transition-colors cursor-pointer"
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-sky-400 hover:bg-sky-950/20 transition-colors cursor-pointer"
                   title="Eliminar género"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

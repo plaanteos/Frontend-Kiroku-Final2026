@@ -3,27 +3,27 @@ import React from 'react';
 const styles = {
   review: {
     image: 'w-10 h-10 rounded-full object-cover shadow-md',
-    imageAdmin: 'border-2 border-amber-400 ring-2 ring-amber-400/20',
-    imageStandard: 'border border-purple-500/40',
+    imageAdmin: 'border-2 border-sky-400 ring-2 ring-sky-400/20',
+    imageStandard: 'border border-blue-500/40',
     fallback: 'w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs',
-    fallbackAdmin: 'bg-amber-400 text-slate-950 shadow-md shadow-amber-400/30',
-    fallbackStandard: 'bg-purple-900/60 border border-purple-500/40 text-purple-200',
+    fallbackAdmin: 'bg-sky-400 text-slate-950 shadow-md shadow-sky-400/30',
+    fallbackStandard: 'bg-blue-900/60 border border-blue-500/40 text-blue-200',
   },
   compact: {
     image: 'w-6 h-6 rounded-full object-cover',
-    imageAdmin: 'border-2 border-amber-400',
-    imageStandard: 'border border-purple-500/40',
+    imageAdmin: 'border-2 border-sky-400',
+    imageStandard: 'border border-blue-500/40',
     fallback: 'w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px]',
-    fallbackAdmin: 'bg-amber-400 text-slate-950 font-black',
-    fallbackStandard: 'bg-purple-900 text-purple-200',
+    fallbackAdmin: 'bg-sky-400 text-slate-950 font-black',
+    fallbackStandard: 'bg-blue-900 text-blue-200',
   },
   admin: {
-    image: 'w-9 h-9 rounded-full object-cover border border-purple-500/40 shadow-sm',
+    image: 'w-9 h-9 rounded-full object-cover border border-blue-500/40 shadow-sm',
     imageAdmin: '',
     imageStandard: '',
     fallback: 'w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs',
-    fallbackAdmin: 'bg-amber-400 text-slate-950',
-    fallbackStandard: 'bg-purple-900/60 text-purple-200',
+    fallbackAdmin: 'bg-sky-400 text-slate-950',
+    fallbackStandard: 'bg-blue-900/60 text-blue-200',
   },
 };
 

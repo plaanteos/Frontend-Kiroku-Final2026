@@ -24,11 +24,11 @@ export default function AdminUsersPanel({ state }) {
         </div>
 
         <div className="p-5 rounded-2xl bg-superficie-admin border border-[#1e2338] flex flex-col justify-between gap-1">
-          <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+          <span className="text-[11px] font-semibold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
             <Crown className="w-3.5 h-3.5" />
             <span>Administradores</span>
           </span>
-          <span className="text-2xl font-bold text-amber-400">
+          <span className="text-2xl font-bold text-sky-400">
             {usuarios.filter(u => u.rol === 'ADMIN').length}
           </span>
         </div>
@@ -108,7 +108,7 @@ export default function AdminUsersPanel({ state }) {
                           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                             esAdmin
                               ? 'text-slate-400 hover:text-white hover:bg-[#1e2338]'
-                              : 'bg-amber-400/10 hover:bg-amber-400 hover:text-slate-950 text-amber-300 border border-amber-400/30'
+                              : 'bg-sky-400/10 hover:bg-sky-400 hover:text-slate-950 text-sky-300 border border-sky-400/30'
                           }`}
                         >
                           {esAdmin ? 'Degradar a STD' : 'Hacer Admin'}
@@ -116,7 +116,7 @@ export default function AdminUsersPanel({ state }) {
 
                         <button
                           onClick={() => handleDeleteUser(u)}
-                          className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-950/20 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg text-slate-500 hover:text-sky-400 hover:bg-sky-950/20 transition-colors cursor-pointer"
                           title="Eliminar usuario"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
