@@ -21,8 +21,8 @@ async function apiRequest(endpoint, options = {}) {
     // 204 No Content (DELETE exitoso)
     if (res.status === 204) return null;
 
-    // Manejo de expiración o token inválido
-    if (res.status === 401) {
+    // Un login rechazado no significa que haya expirado una sesión.
+    if (res.status === 401 && endpoint !== '/auth/login' && endpoint !== '/auth/registro') {
       localStorage.removeItem('kiroku_token');
       window.dispatchEvent(new Event('auth:unauthorized'));
     }
