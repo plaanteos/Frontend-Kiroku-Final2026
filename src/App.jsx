@@ -4,7 +4,6 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Toast from './components/common/Toast';
 import RouteGuard from './components/common/RouteGuard';
-import AnimeDetailModal from './components/anime/AnimeDetailModal';
 
 import DashboardView from './views/DashboardView';
 import CatalogView from './views/CatalogView';
@@ -13,18 +12,17 @@ import ReviewsView from './views/ReviewsView';
 import ProfileView from './views/ProfileView';
 import AdminView from './views/AdminView';
 import NotFoundView from './views/NotFoundView';
+import FichatecnicaView from './views/FichatecnicaView';
 
 import useNavigation from './hooks/useNavigation';
 import useToast from './hooks/useToast';
 import useLibrary from './hooks/useLibrary';
-import useAnimeDetail from './hooks/useAnimeDetail';
 import useSession from './hooks/useSession';
 
 export default function App() {
-  const { currentPath, activeNav, targetReviewAnimeId, navigate: handleNavChange } = useNavigation();
+  const { currentPath, activeNav, animeId, targetReviewAnimeId, navigate: handleNavChange } = useNavigation();
   const { toastMessage, showToast } = useToast();
   const { libraryMap, cargarBiblioteca, clearLibrary, addToLibrary } = useLibrary(showToast);
-  const { selectedAnime, animeReviews, openDetail: handleOpenDetail, closeDetail } = useAnimeDetail();
   const { user, updateUser, logout: handleLogout } = useSession({
     cargarBiblioteca, clearLibrary, navigate: handleNavChange, showToast,
   });
@@ -42,14 +40,13 @@ export default function App() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const handleAddToLibrary = async (animeId, titulo = 'Anime') => {
-    const added = await addToLibrary(animeId, titulo);
-    if (added && selectedAnime && selectedAnime._id === animeId) {
-      closeDetail();
+  const handleOpenDetail = (anime) => {
+    if (!anime?._id) {
+      showToast('No se pudo abrir la ficha técnica de este anime.');
+      return;
     }
+    handleNavChange('fichatecnica', anime._id);
   };
-
-  const isAlreadyInLibrary = selectedAnime ? !!libraryMap[String(selectedAnime._id)] : false;
 
   return (
     <div className="app-background min-h-screen flex bg-fondo text-slate-100 font-sans selection:bg-blue-600 selection:text-white">
@@ -84,9 +81,19 @@ export default function App() {
           {activeNav === 'catalogo' && (
             <CatalogView
               libraryMap={libraryMap}
-              onAddToLibrary={handleAddToLibrary}
+              onAddToLibrary={addToLibrary}
               onShowToast={showToast}
               onOpenDetail={handleOpenDetail}
+            />
+          )}
+
+          {activeNav === 'fichatecnica' && (
+            <FichatecnicaView
+              animeId={animeId}
+              isAlreadyInLibrary={!!libraryMap[String(animeId)]}
+              onAddToLibrary={addToLibrary}
+              onNavigate={handleNavChange}
+              onShowToast={showToast}
             />
           )}
 
@@ -137,18 +144,6 @@ export default function App() {
           <Footer />
         </main>
       </div>
-
-      {/* Modal Ficha Técnica de Anime */}
-      <AnimeDetailModal
-        anime={selectedAnime}
-        isOpen={Boolean(selectedAnime)}
-        onClose={closeDetail}
-        reviews={animeReviews}
-        user={user}
-        isAlreadyInLibrary={isAlreadyInLibrary}
-        onAddToLibrary={handleAddToLibrary}
-        onNavigateToReviews={(animeId) => handleNavChange('resenas', animeId)}
-      />
 
       {/* Notificación flotante Toast */}
       <Toast message={toastMessage} />

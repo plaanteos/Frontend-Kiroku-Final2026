@@ -26,35 +26,35 @@
 
 @layer base {
   :root {
-    --fondo-pagina: 15 23 42;
+    --fondo-pagina: 0 0 0;
     --fondo-superficie: 30 41 59;
     --fondo-admin: 30 41 59;
-    --fondo-profundo: 15 23 42;
-    --brillo-azul: 59 130 246;
+    --fondo-profundo: 0 0 0;
+    --brillo-azul: 55 110 206;
     --brillo-celeste: 56 189 248;
     --portada-ajuste: cover;
-    --rating-star-color: #efcd1f;
+    --rating-star-color: #afafaf;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: rgb(var(--fondo-pagina));
-    color: #06ef06;
+    color: #cfefcf;
   }
 
   /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 100px;
   }
   ::-webkit-scrollbar-track {
     background: rgb(var(--fondo-profundo));
   }
   ::-webkit-scrollbar-thumb {
-    background: #f30909;
+    background: #fefefe;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #eef109;
+    background: #3f96e3;
   }
 } 

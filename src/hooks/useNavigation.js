@@ -7,12 +7,14 @@ const routes = {
   resenas: '/resenas',
   perfil: '/perfil',
   admin: '/admin',
+  fichatecnica: '/fichatecnica'
 };
 
 function resolvePathToNav(pathname = '/') {
   const clean = pathname.replace(/\/+$/, '') || '/';
   if (clean === '/') return 'catalogo';
-  return Object.keys(routes).find((key) => routes[key] === clean) || '404';
+  if (/^\/fichatecnica\/[^/]+$/.test(clean)) return 'fichatecnica';
+  return Object.keys(routes).find((key) => key !== 'fichatecnica' && routes[key] === clean) || '404';
 }
 
 export default function useNavigation() {
@@ -20,10 +22,13 @@ export default function useNavigation() {
     typeof window !== 'undefined' ? window.location.pathname : '/'
   );
   const [targetReviewAnimeId, setTargetReviewAnimeId] = useState('');
+  const animeId = currentPath.match(/^\/fichatecnica\/([^/]+)\/?$/)?.[1] || '';
 
   const navigate = useCallback((navId, extraAnimeId = null) => {
-    if (extraAnimeId) setTargetReviewAnimeId(extraAnimeId);
-    const targetUrl = routes[navId] || routes.catalogo;
+    if (navId === 'resenas' && extraAnimeId) setTargetReviewAnimeId(extraAnimeId);
+    const targetUrl = navId === 'fichatecnica' && extraAnimeId
+      ? `${routes.fichatecnica}/${encodeURIComponent(extraAnimeId)}`
+      : routes[navId] || routes.catalogo;
     window.history.pushState(null, '', targetUrl);
     setCurrentPath(targetUrl);
   }, []);
@@ -34,5 +39,5 @@ export default function useNavigation() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  return { currentPath, activeNav: resolvePathToNav(currentPath), targetReviewAnimeId, navigate };
+  return { currentPath, activeNav: resolvePathToNav(currentPath), animeId, targetReviewAnimeId, navigate };
 }

@@ -1,272 +1,397 @@
-# Preguntas para defender el frontend de Kiroku
+# Preguntas teóricas de frontend para el final
 
-Guía de práctica para la exposición y el examen escrito. Son **preguntas posibles**, no una lista oficial del profesor. Las respuestas describen el código del frontend de este proyecto.
+Estas son **preguntas posibles**, no una lista oficial. En cada una tenés:
 
-Como apoyo, también podés consultar la [guía práctica de cambios](./GUIA_PRACTICA_FRONTEND.md). El enunciado del final pide, entre otras cosas, una SPA responsive, comunicación con el backend, validaciones, retroalimentación visual, autenticación JWT y documentación.
+- **Respuesta teórica:** qué significa el concepto, independientemente de Kiroku.
+- **Dónde encontrarlo:** un ejemplo real para señalar y explicar en el código.
 
-## 1. Para comenzar la exposición
+Para estudiar, intentá primero responder la pregunta sin mirar. Después abrí el archivo indicado y buscá el elemento mencionado. Para practicar cambios visuales, consultá la [guía práctica](./GUIA_PRACTICA_FRONTEND.md).
 
-### 1. ¿Qué es Kiroku y qué hace el frontend?
+## 1. Fundamentos de frontend y web
 
-Kiroku permite explorar animes, administrar una biblioteca personal, escribir reseñas y consultar estadísticas. El frontend muestra las pantallas, recibe las acciones del usuario y se comunica con la API del backend para consultar o modificar datos.
+### 1. ¿Qué es el frontend?
 
-### 2. ¿Qué es una SPA?
+**Respuesta:** Es la parte de una aplicación con la que interactúa el usuario: presenta información, recibe acciones y muestra resultados en el navegador.
 
-Una *Single Page Application* es una aplicación que carga una página principal y actualiza la interfaz en el navegador cuando el usuario navega. En Kiroku, React cambia las vistas sin pedir un documento HTML nuevo para cada sección.
+**Dónde encontrarlo:** [`src/views/CatalogView.jsx`](../src/views/CatalogView.jsx) define la pantalla del catálogo.
 
-### 3. ¿Qué tecnologías usa este frontend?
+### 2. ¿Cuál es la diferencia entre frontend y backend?
 
-**React** construye la interfaz con componentes; **Vite** ejecuta el servidor de desarrollo y genera la compilación; **Tailwind CSS** aporta clases de estilo; **Lucide React** aporta íconos; y `fetch` realiza solicitudes HTTP.
+**Respuesta:** El frontend maneja la interfaz; el backend atiende solicitudes, aplica reglas y permisos y accede a los datos. Se comunican mediante una API; el navegador no necesita conectarse directamente a la base de datos.
 
-### 4. ¿Qué diferencia hay entre frontend y backend?
+**Dónde encontrarlo:** [`src/services/api.js`](../src/services/api.js) realiza solicitudes del frontend al backend.
 
-El frontend se ejecuta en el navegador y se ocupa de la interfaz. El backend recibe solicitudes, aplica reglas y permisos y accede a la base de datos. El frontend no se conecta directamente a MongoDB.
+### 3. ¿Qué es una aplicación cliente-servidor?
 
-### 5. ¿Cómo explicaría la organización del proyecto?
+**Respuesta:** Es un modelo en el que un cliente solicita información o acciones y un servidor procesa la solicitud y devuelve una respuesta. El navegador es el cliente y la API es el servidor.
 
-> «`App.jsx` coordina las vistas. Las vistas muestran secciones, los componentes reúnen piezas visuales reutilizables, los hooks organizan estado y lógica, y el servicio API comunica el frontend con el backend».
+**Dónde encontrarlo:** en [`api.js`](../src/services/api.js), `fetch` envía solicitudes a `API_BASE`.
 
-| Carpeta o archivo | Responsabilidad |
-| --- | --- |
-| [`src/main.jsx`](../src/main.jsx) | Monta la aplicación React en el documento. |
-| [`src/App.jsx`](../src/App.jsx) | Coordina navegación, vistas, sesión, biblioteca y ficha. |
-| [`src/views`](../src/views) | Pantallas como catálogo, biblioteca y perfil. |
-| [`src/components`](../src/components) | Piezas visuales compartidas o específicas de una sección. |
-| [`src/hooks`](../src/hooks) | Estado y lógica reutilizable. |
-| [`src/services/api.js`](../src/services/api.js) | Solicitudes HTTP a la API. |
-| [`src/index.css`](../src/index.css) | Variables visuales y estilos globales. |
+### 4. ¿Qué es una SPA?
 
-## 2. Componentes y React
+**Respuesta:** Una *Single Page Application* carga una página principal y actualiza la interfaz en el navegador durante la navegación, sin solicitar un documento HTML nuevo para cada sección.
 
-### 6. ¿Qué es React?
+**Dónde encontrarlo:** [`src/App.jsx`](../src/App.jsx) muestra distintas vistas según `activeNav`; [`useNavigation.js`](../src/hooks/useNavigation.js) gestiona la URL.
 
-Es una biblioteca de JavaScript para construir interfaces. Permite dividir la pantalla en componentes y actualizar lo que se muestra cuando cambian los datos.
+### 5. ¿Qué son HTML, CSS y JavaScript?
 
-### 7. ¿Qué es un componente?
+**Respuesta:** HTML aporta la estructura del documento; CSS define la presentación; JavaScript implementa comportamiento e interacción. En React se usa JSX para describir la interfaz desde JavaScript.
 
-Es una pieza de interfaz definida como función. Por ejemplo, [`AnimeCard.jsx`](../src/components/anime/AnimeCard.jsx) reúne la portada, calificación, géneros y acciones de una tarjeta.
+**Dónde encontrarlo:** [`index.html`](../index.html) tiene el elemento raíz; [`src/index.css`](../src/index.css) contiene estilos; [`src/main.jsx`](../src/main.jsx) inicia React.
 
-### 8. ¿Por qué separaron componentes?
+### 6. ¿Qué es el DOM?
 
-Para evitar repetir una misma implementación, identificar responsabilidades y facilitar cambios. Si modifico `AnimeCard`, cambia la estructura de todas las tarjetas que lo usan.
+**Respuesta:** Es la representación en forma de árbol de los elementos de una página, que el navegador expone a JavaScript para consultar o actualizar su contenido.
 
-### 9. ¿Todo `div` o botón debe ser un componente?
+**Dónde encontrarlo:** en [`main.jsx`](../src/main.jsx), `document.getElementById('root')` busca un elemento del DOM donde React monta la aplicación.
 
-No. Conviene extraer piezas con un propósito compartido o una responsabilidad clara. Un elemento simple que solo se usa una vez puede quedar como JSX normal. Tampoco significa que ya no quede ninguna repetición en todo el proyecto.
+### 7. ¿Qué es el diseño responsive?
 
-### 10. ¿Cuál es la diferencia entre componente y vista?
+**Respuesta:** Es el diseño que adapta la interfaz a distintos tamaños de pantalla, como celulares y computadoras.
 
-Una vista representa una sección completa, como [`CatalogView.jsx`](../src/views/CatalogView.jsx). Puede contener varios componentes, como `AnimeCard`, para construir la pantalla.
+**Dónde encontrarlo:** en [`CatalogView.jsx`](../src/views/CatalogView.jsx), la grilla utiliza clases como `grid-cols-2`, `sm:grid-cols-3` y `lg:grid-cols-5`.
+
+## 2. React y componentes
+
+### 8. ¿Qué es React?
+
+**Respuesta:** Es una biblioteca de JavaScript para crear interfaces mediante componentes. React vuelve a representar las partes necesarias cuando cambian sus datos.
+
+**Dónde encontrarlo:** [`main.jsx`](../src/main.jsx) monta `App`; [`App.jsx`](../src/App.jsx) combina las vistas.
+
+### 9. ¿Qué es un componente?
+
+**Respuesta:** Es una pieza de interfaz con una responsabilidad definida. Puede recibir datos y acciones para mostrar distintos contenidos sin copiar su implementación.
+
+**Dónde encontrarlo:** [`AnimeCard.jsx`](../src/components/anime/AnimeCard.jsx) define una tarjeta; [`CatalogView.jsx`](../src/views/CatalogView.jsx) la utiliza para cada resultado.
+
+### 10. ¿Por qué conviene reutilizar componentes?
+
+**Respuesta:** Porque permite mantener una implementación compartida, reducir duplicaciones y facilitar cambios o correcciones. No significa que todo elemento deba convertirse en componente ni que desaparezca toda repetición.
+
+**Dónde encontrarlo:** [`RatingDisplay.jsx`](../src/components/common/RatingDisplay.jsx) se utiliza para mostrar puntuaciones en distintas partes.
 
 ### 11. ¿Qué es JSX?
 
-Es la sintaxis que usamos en React para describir la interfaz con etiquetas parecidas a HTML dentro de JavaScript:
+**Respuesta:** Es una extensión de sintaxis de JavaScript que permite describir interfaces con etiquetas similares a HTML. Se transforma para que React pueda procesarla.
 
-```jsx
-<AnimeCard anime={anime} onOpenDetail={onOpenDetail} />
-```
+**Dónde encontrarlo:** en [`CatalogView.jsx`](../src/views/CatalogView.jsx), `<AnimeCard ... />` crea un elemento del componente.
 
 ### 12. ¿Qué es una prop?
 
-Es un dato o una función que un componente recibe de otro. En el ejemplo anterior, `anime` contiene la información a mostrar y `onOpenDetail` es la acción para abrir la ficha.
+**Respuesta:** Es un dato que un componente recibe de su componente padre. Puede ser texto, un objeto, una función u otro valor. El componente que la recibe no debe modificarla directamente.
 
-### 13. ¿Cómo se crean muchas tarjetas sin copiar el código?
+**Dónde encontrarlo:** `anime` y `onOpenDetail` se pasan desde [`CatalogView.jsx`](../src/views/CatalogView.jsx) a [`AnimeCard.jsx`](../src/components/anime/AnimeCard.jsx).
 
-En [`CatalogView.jsx`](../src/views/CatalogView.jsx), `animes.map(...)` recorre los resultados y crea un `AnimeCard` por cada anime, pasando sus datos como props.
+### 13. ¿Qué es el estado de un componente?
 
-### 14. ¿Para qué sirve `key` en un `map`?
+**Respuesta:** Es información que React administra para un componente y que puede cambiar a lo largo del tiempo. Actualizarla mediante su función correspondiente hace que React vuelva a renderizar.
 
-Ayuda a React a identificar cada elemento de una lista cuando esta cambia. En el catálogo se usa `anime._id` como clave.
+**Dónde encontrarlo:** en [`ProfileView.jsx`](../src/views/ProfileView.jsx), `email` y `setEmail` guardan y actualizan el correo escrito.
+
+### 14. ¿Cuál es la diferencia entre props y estado?
+
+**Respuesta:** Las props llegan desde otro componente; el estado es administrado por el componente o hook que lo declara. Un componente padre puede pasar su estado como prop a un hijo.
+
+**Dónde encontrarlo:** [`App.jsx`](../src/App.jsx) recibe `user` desde `useSession` y lo pasa como prop a varias vistas.
 
 ### 15. ¿Qué hace `useState`?
 
-Guarda un estado que puede cambiar y provocar una nueva renderización. Por ejemplo, el catálogo guarda con `useState` los filtros, resultados y estado de carga.
+**Respuesta:** Es un hook de React que devuelve el valor actual de un estado y una función para actualizarlo.
 
-### 16. ¿Qué hace `useEffect`?
+**Dónde encontrarlo:** en [`ReviewsView.jsx`](../src/views/ReviewsView.jsx), `const [spoiler, setSpoiler] = useState(false)` guarda si se marcó la advertencia.
 
-Permite ejecutar efectos relacionados con el componente, como cargar datos o agregar un listener. Por ejemplo, el catálogo vuelve a consultar resultados cuando cambian sus filtros. Cuando corresponde, un efecto también puede devolver una función de limpieza.
+### 16. ¿Qué es un hook personalizado?
 
-### 17. ¿Qué es un hook personalizado?
+**Respuesta:** Es una función cuyo nombre comienza con `use` y que organiza lógica relacionada mediante hooks de React. Permite separar esa lógica de la presentación.
 
-Es una función que organiza lógica usando hooks de React. Por ejemplo, [`useLibrary.js`](../src/hooks/useLibrary.js) administra el mapa de animes en la biblioteca y la acción de agregarlos.
+**Dónde encontrarlo:** [`useLibrary.js`](../src/hooks/useLibrary.js) concentra el mapa y las acciones relacionadas con la biblioteca.
 
-### 18. ¿Para qué sirven `import` y `export`?
+### 17. ¿Qué es una renderización?
 
-`export` permite que un archivo exponga una función o componente; `import` permite usarlo desde otro. Una ruta de importación indica dónde está el archivo, **no es una URL del navegador**.
+**Respuesta:** Es el proceso por el cual React ejecuta componentes para determinar qué debe mostrarse. Luego compara el resultado con el anterior y actualiza el DOM según corresponda.
 
-## 3. Rutas y navegación
+**Dónde encontrarlo:** en [`CatalogView.jsx`](../src/views/CatalogView.jsx), cambiar `animes` actualiza las tarjetas mostradas.
 
-### 19. ¿Dónde están las rutas del frontend?
+### 18. ¿Qué hace `useEffect`?
 
-En el objeto `routes` de [`useNavigation.js`](../src/hooks/useNavigation.js). Por ejemplo, `catalogo` corresponde a `/catalogo`. Después [`App.jsx`](../src/App.jsx) selecciona la vista según `activeNav`.
+**Respuesta:** Permite sincronizar un componente con algo externo después de renderizar, por ejemplo una solicitud o un evento del navegador. La lista de dependencias indica cuándo debe volver a ejecutarse.
 
-### 20. ¿Usan React Router?
+**Dónde encontrarlo:** [`useNavigation.js`](../src/hooks/useNavigation.js) agrega un listener de `popstate` y lo elimina en la función de limpieza.
 
-No. Usan la API de historial del navegador: `history.pushState` cambia la URL y el evento `popstate` actualiza la vista al usar atrás o adelante.
+### 19. ¿Para qué sirve la limpieza de un efecto?
 
-### 21. ¿Qué sucede en `/` o en una URL desconocida?
+**Respuesta:** Para deshacer una suscripción, temporizador u otro recurso cuando el efecto se reemplaza o el componente se desmonta, evitando que siga activo innecesariamente.
 
-`/` abre el catálogo. Una ruta no reconocida se resuelve como `404` y `App.jsx` muestra [`NotFoundView.jsx`](../src/views/NotFoundView.jsx).
+**Dónde encontrarlo:** [`useToast.js`](../src/hooks/useToast.js) limpia el temporizador con `clearTimeout`.
 
-### 22. ¿Qué diferencia hay entre `/catalogo` y `/api/animes`?
+### 20. ¿Qué hace `useRef`?
 
-`/catalogo` es una **ruta del frontend** que identifica una pantalla. `/api/animes` es una **ruta del backend** a la que el frontend hace una solicitud para obtener o administrar datos.
+**Respuesta:** Guarda una referencia cuyo valor puede mantenerse entre renderizaciones. Cambiar `.current` no provoca una nueva renderización por sí solo.
 
-### 23. ¿Por qué hay un archivo `vercel.json`?
+**Dónde encontrarlo:** en [`useToast.js`](../src/hooks/useToast.js), `timer.current` guarda el identificador del temporizador.
 
-En [`vercel.json`](../vercel.json) se configura una reescritura hacia `index.html`, necesaria para que, al abrir directamente una ruta de la SPA en Vercel, React pueda resolver qué pantalla mostrar.
+### 21. ¿Qué es el renderizado condicional?
 
-## 4. Backend, sesión y errores
+**Respuesta:** Es mostrar o no un elemento según se cumpla una condición.
 
-### 24. ¿Dónde está la comunicación con la API?
+**Dónde encontrarlo:** [`App.jsx`](../src/App.jsx) muestra `CatalogView` cuando `activeNav === 'catalogo'`.
 
-En [`src/services/api.js`](../src/services/api.js). Sus funciones, como `getAnimes` y `crearResena`, llaman al helper `apiRequest`, que usa `fetch`.
+### 22. ¿Qué significa componer componentes?
 
-### 25. ¿Qué ocurre al cargar el catálogo?
+**Respuesta:** Es construir una pieza más grande combinando piezas más pequeñas. Cada una conserva una responsabilidad.
 
-[`CatalogView.jsx`](../src/views/CatalogView.jsx) ejecuta `cargarCatalogo`; esta función prepara filtros y paginación, llama a `kirokuApi.getAnimes` y guarda la respuesta en estado. React muestra una tarjeta por resultado.
+**Dónde encontrarlo:** [`AnimeCard.jsx`](../src/components/anime/AnimeCard.jsx) combina `AnimeCover`, `GenreBadge`, `RatingDisplay` y `LibraryButton`.
 
-### 26. ¿Cómo se envían los filtros?
+### 23. ¿Qué es `children` en React?
 
-El catálogo construye parámetros con `URLSearchParams`, como `genero`, `estado`, `pagina` y `limite`, y los agrega a la solicitud de animes. El backend procesa la consulta y devuelve los resultados.
+**Respuesta:** Es la prop que representa el contenido colocado entre la etiqueta de apertura y la de cierre de un componente.
 
-### 27. ¿Qué es una operación asíncrona?
+**Dónde encontrarlo:** [`Modal.jsx`](../src/components/common/Modal.jsx) recibe `children` y lo muestra dentro del panel.
 
-Es una operación cuyo resultado llega después, como una solicitud HTTP. `async` y `await` permiten esperar la respuesta sin bloquear la interfaz como lo haría una operación síncrona.
+## 3. JavaScript aplicado a la interfaz
 
-### 28. ¿Cómo se informa que algo está cargando?
+### 24. ¿Qué hacen `import` y `export`?
 
-Con estados como `loading`: el catálogo muestra “Cargando catálogo...”. En otras operaciones se muestra texto como “Publicando...” o se deshabilita temporalmente el botón correspondiente. La implementación depende de cada vista.
+**Respuesta:** `export` hace disponible código de un módulo; `import` permite usarlo desde otro archivo. Ayudan a dividir el programa en módulos.
 
-### 29. ¿Qué validaciones se hacen antes de enviar datos?
+**Dónde encontrarlo:** [`App.jsx`](../src/App.jsx) importa las vistas que utiliza.
 
-Por ejemplo, los formularios usan atributos como `required`, tipo `email` y límites de longitud; el selector de puntuación va de 1 a 10. Estas validaciones ayudan al usuario, pero el backend también debe validar los datos.
+### 25. ¿Qué hace `map`?
 
-### 30. ¿Qué ocurre al iniciar sesión?
+**Respuesta:** Recorre un arreglo y crea uno nuevo a partir del resultado de aplicar una función a cada elemento.
 
-[`ProfileView.jsx`](../src/views/ProfileView.jsx) envía correo y contraseña mediante `kirokuApi.login`. Si el backend devuelve un token, el frontend lo guarda en `localStorage` y actualiza los datos visibles del usuario.
+**Dónde encontrarlo:** [`CatalogView.jsx`](../src/views/CatalogView.jsx) usa `animes.map(...)` para crear una tarjeta por anime.
 
-### 31. ¿Qué es JWT y cómo se envía?
+### 26. ¿Qué hace `filter`?
 
-Es un token que representa la sesión. En las solicitudes, `apiRequest` lee el token guardado y, si existe, agrega `Authorization: Bearer <token>`. El backend verifica el token y decide si permite la operación.
+**Respuesta:** Crea un arreglo nuevo con los elementos que cumplen una condición.
 
-### 32. ¿Qué es `localStorage` y qué riesgo tiene?
+**Dónde encontrarlo:** en [`LibraryView.jsx`](../src/views/LibraryView.jsx), tras eliminar un seguimiento se usa `filter` para quitarlo de la lista mostrada.
 
-Es almacenamiento del navegador que persiste entre recargas. Aquí se usa, entre otras cosas, para el token y una caché de IDs de biblioteca. JavaScript de la página puede leerlo: una vulnerabilidad XSS podría exponer el token. No se debe compartir ni guardar allí información secreta adicional.
+### 27. ¿Para qué sirve `key` en una lista de React?
 
-### 33. ¿Dónde se recupera o cierra la sesión?
+**Respuesta:** Identifica cada elemento entre renderizaciones para que React pueda asociarlo correctamente con el elemento anterior cuando la lista cambia.
 
-En [`useSession.js`](../src/hooks/useSession.js). Al iniciar intenta recuperar el perfil si hay token; al cerrar sesión elimina el token y datos locales, limpia la biblioteca en pantalla y navega al catálogo.
+**Dónde encontrarlo:** [`CatalogView.jsx`](../src/views/CatalogView.jsx) usa `key={anime._id}` en cada `AnimeCard`.
 
-### 34. ¿El frontend por sí solo protege la administración?
+### 28. ¿Qué es una función callback?
 
-No. [`RouteGuard.jsx`](../src/components/common/RouteGuard.jsx) restringe la vista según el rol, pero el backend debe comprobar autenticación y permisos en cada operación protegida. Ocultar un botón no es seguridad suficiente.
+**Respuesta:** Es una función que se pasa como argumento o prop para que otra parte del programa la ejecute cuando corresponda.
 
-### 35. ¿Qué significa un error 401 al iniciar sesión?
+**Dónde encontrarlo:** [`AnimeCard.jsx`](../src/components/anime/AnimeCard.jsx) recibe `onOpenDetail` y la llama al pulsar “Ficha técnica”.
 
-En este backend puede significar que el correo no corresponde a un usuario o que la contraseña no coincide. El frontend muestra el mensaje devuelto. No demuestra por sí solo cuál de las dos cosas falló; hay que verificar que la cuenta exista en la base configurada.
+### 29. ¿Qué hace el operador `...`?
 
-### 36. ¿Qué revisar si la API devuelve 404?
+**Respuesta:** En un objeto o arreglo, el operador *spread* permite expandir sus propiedades o elementos. Se usa, por ejemplo, para crear un objeto nuevo a partir de uno existente.
 
-Primero comprobar la URL completa en la pestaña **Network**. La base configurada mediante `VITE_API_URL` debe apuntar a la API e incluir `/api`; por ejemplo, sin ese prefijo `/generos` no coincide con `/api/generos`. Las variables `VITE_` se incorporan al compilar: si se cambian en el hosting, hay que reconstruir o redesplegar.
+**Dónde encontrarlo:** en [`useLibrary.js`](../src/hooks/useLibrary.js), `{ ...prev, [String(animeId)]: true }` crea un mapa actualizado.
 
-### 37. ¿Puede el frontend contener contraseñas de la base de datos?
+### 30. ¿Qué es una actualización inmutable?
 
-No. Las variables `VITE_` quedan disponibles en el código enviado al navegador: no son secretas. Las credenciales de MongoDB pertenecen únicamente al entorno del backend y no deben compartirse ni subirse al repositorio.
+**Respuesta:** Es generar un nuevo valor en lugar de modificar directamente el anterior. En React ayuda a representar los cambios de estado de forma predecible.
 
-## 5. Biblioteca, reseñas y administración
+**Dónde encontrarlo:** [`useLibrary.js`](../src/hooks/useLibrary.js) crea un objeto nuevo con `...prev` antes de actualizar la biblioteca.
 
-### 38. ¿Cómo se agrega un anime a la biblioteca?
+### 31. ¿Qué significa `?.`?
 
-La tarjeta o la ficha llaman a `LibraryButton`; la acción llega a `addToLibrary` en [`useLibrary.js`](../src/hooks/useLibrary.js). Si no hay sesión, muestra un aviso. Si la hay, llama a `crearSeguimiento` y, al tener éxito, actualiza el mapa y muestra una notificación.
+**Respuesta:** Es el encadenamiento opcional: permite acceder a una propiedad o llamar a una función solo si el valor anterior no es `null` ni `undefined`.
 
-### 39. ¿Para qué sirve `libraryMap`?
+**Dónde encontrarlo:** [`useLibrary.js`](../src/hooks/useLibrary.js) usa `s.anime_id?._id` al leer un seguimiento.
 
-Relaciona los IDs de animes con su presencia en la biblioteca para mostrar el botón “En biblioteca”. Es una representación local; los seguimientos persistentes los guarda y valida el backend.
+## 4. Eventos y formularios
 
-### 40. ¿Dónde se controla el progreso de capítulos?
+### 32. ¿Qué es un evento?
 
-En [`LibraryView.jsx`](../src/views/LibraryView.jsx) se muestran el estado y progreso, y se solicitan cambios mediante la API. El backend aplica las reglas y guarda el seguimiento.
+**Respuesta:** Es una acción que el navegador puede comunicar al programa, como un clic, un cambio en un campo o el envío de un formulario.
 
-### 41. ¿Dónde se crean y editan reseñas?
+**Dónde encontrarlo:** [`AnimeCard.jsx`](../src/components/anime/AnimeCard.jsx) usa `onClick` para abrir la ficha.
 
-En [`ReviewsView.jsx`](../src/views/ReviewsView.jsx). El componente compartido [`RatingInput.jsx`](../src/components/common/RatingInput.jsx) permite elegir una calificación. La vista envía la reseña al backend mediante las funciones de `api.js`.
+### 33. ¿Qué hace `event.preventDefault()`?
 
-### 42. ¿Cómo se avisa que una reseña contiene spoilers?
+**Respuesta:** Evita la acción predeterminada del navegador asociada a un evento. En un formulario, evita el envío tradicional que recargaría o navegaría la página.
 
-El formulario guarda un valor booleano y [`SpoilerBadge.jsx`](../src/components/common/SpoilerBadge.jsx) muestra el indicador correspondiente. En la ficha usa una variante compacta.
+**Dónde encontrarlo:** `handleSearchSubmit` en [`CatalogView.jsx`](../src/views/CatalogView.jsx) llama a `e.preventDefault()` antes de buscar.
 
-### 43. ¿Dónde están las estadísticas y rankings?
+### 34. ¿Qué hace `event.stopPropagation()`?
 
-La interfaz está en [`DashboardView.jsx`](../src/views/DashboardView.jsx). Consulta los datos mediante `getRankings` y `getEstadisticasPersonales`; el backend calcula y devuelve las estadísticas. [`RankingList.jsx`](../src/components/anime/RankingList.jsx) comparte la presentación de las listas.
+**Respuesta:** Detiene la propagación del evento hacia elementos superiores. No es lo mismo que impedir la acción predeterminada.
 
-### 44. ¿Por qué `AdminView.jsx` es corto?
+**Dónde encontrarlo:** [`Modal.jsx`](../src/components/common/Modal.jsx) lo usa en el contenido cuando existe una acción de cierre al hacer clic en el fondo.
 
-Porque coordina las pestañas y delega la presentación en paneles y la lógica en hooks: `useAdminAnime`, `useAdminGenres` y `useAdminUsers`. Los hooks permanecen activos al cambiar de pestaña.
+### 35. ¿Qué es un campo controlado?
 
-## 6. Cambios prácticos que podría pedir el profesor
+**Respuesta:** Es un campo cuyo valor se obtiene del estado de React y cuyo cambio actualiza ese estado mediante un evento.
 
-### 45. “Cambiá el fondo de toda la página”
+**Dónde encontrarlo:** el correo en [`ProfileView.jsx`](../src/views/ProfileView.jsx) usa `value={email}` y actualiza el estado con `onChange`.
 
-En [`index.css`](../src/index.css), modificar `--fondo-pagina` dentro de `:root`. Los valores son rojo, verde y azul separados por espacios. Los brillos se controlan con `--brillo-azul` y `--brillo-celeste`; las tarjetas usan `--fondo-superficie`.
+### 36. ¿Por qué validar formularios en el frontend y también en el backend?
 
-### 46. “Cambiá juntos el color de la estrella y el número”
+**Respuesta:** El frontend puede mostrar errores rápidamente y mejorar la experiencia. El backend debe volver a validar porque las solicitudes pueden enviarse o alterarse sin usar la interfaz.
 
-En [`index.css`](../src/index.css), cambiar `--rating-star-color`, por ejemplo a `gold`. [`RatingDisplay.jsx`](../src/components/common/RatingDisplay.jsx) muestra el número junto con `RatingStar`. El selector nativo de reseñas es una excepción: contiene texto y usa el color del selector.
+**Dónde encontrarlo:** [`ReviewsView.jsx`](../src/views/ReviewsView.jsx) usa `required` y `maxLength`; [`RatingInput.jsx`](../src/components/common/RatingInput.jsx) limita el rango de puntuación.
 
-### 47. “Hacé que se vea completa la imagen en vez de recortada”
+## 5. Navegación y solicitudes
 
-Cambiar `--portada-ajuste` de `cover` a `contain` en [`index.css`](../src/index.css). Afecta a los lugares que usan [`AnimeCover.jsx`](../src/components/anime/AnimeCover.jsx); `contain` puede dejar espacios libres. Los avatares y el logo no son portadas.
+### 37. ¿Qué es una ruta del frontend?
 
-### 48. “Cambiá la forma de todas las tarjetas del catálogo”
+**Respuesta:** Es una dirección que la aplicación interpreta para decidir qué contenido mostrar. No es lo mismo que la ruta de un archivo en un `import`.
 
-Modificar las clases del contenedor en [`AnimeCard.jsx`](../src/components/anime/AnimeCard.jsx). Por ejemplo, `rounded-2xl` controla el redondeo. La vista sigue usando el mismo componente para todos sus resultados.
+**Dónde encontrarlo:** el objeto `routes` de [`useNavigation.js`](../src/hooks/useNavigation.js) relaciona `catalogo` con `/catalogo`.
 
-### 49. “Cambiá el color de las etiquetas de género”
+### 38. ¿Qué es la History API?
 
-Modificar el estilo compartido en [`GenreBadge.jsx`](../src/components/anime/GenreBadge.jsx). Sus variantes conservan diferencias de tamaño y fondo para catálogo, ficha y tabla.
+**Respuesta:** Es una API del navegador para trabajar con el historial. `pushState` agrega una entrada; `popstate` permite reaccionar al navegar por el historial.
 
-### 50. “Cambiá el color de los botones principales”
+**Dónde encontrarlo:** [`useNavigation.js`](../src/hooks/useNavigation.js) utiliza ambos. Este proyecto no usa React Router.
 
-Modificar la variante `primary` en [`Button.jsx`](../src/components/common/Button.jsx). Afecta a los botones que usan esa variante; **no todos los botones de la aplicación** utilizan este componente.
+### 39. ¿Qué diferencia hay entre una ruta del frontend y un endpoint?
 
-### 51. “Cambiá el nombre del menú, pero no la ruta”
+**Respuesta:** Una ruta del frontend identifica una pantalla; un endpoint es una dirección de la API a la que se envía una solicitud.
 
-Modificar el `label` correspondiente en [`Sidebar.jsx`](../src/components/layout/Sidebar.jsx), sin cambiar el identificador de navegación. La URL se define aparte en `useNavigation.js`.
+**Dónde encontrarlo:** `/catalogo` se define en [`useNavigation.js`](../src/hooks/useNavigation.js); `getAnimes` solicita `/animes` a la base de API en [`api.js`](../src/services/api.js).
 
-### 52. “Cambiá la URL del catálogo”
+### 40. ¿Qué es HTTP?
 
-Modificar la entrada `catalogo` de `routes` en [`useNavigation.js`](../src/hooks/useNavigation.js), y probar el menú, acceso directo y navegación atrás/adelante. La ruta anterior dejará de reconocerse salvo que se agregue explícitamente.
+**Respuesta:** Es un protocolo de comunicación entre cliente y servidor. Una solicitud incluye, entre otros elementos, una URL y un método; la respuesta incluye un código de estado y puede incluir datos.
 
-## 7. Práctica para el examen escrito
+**Dónde encontrarlo:** [`api.js`](../src/services/api.js) utiliza `fetch` para enviar solicitudes HTTP.
 
-Intentá responder sin mirar las soluciones:
+### 41. ¿Qué diferencia hay entre GET, POST, PUT, PATCH y DELETE?
 
-1. Explicá con tus palabras la diferencia entre una prop y un estado.
-2. Escribí el recorrido desde el clic en “Ficha técnica” hasta la visualización del modal.
-3. Explicá qué diferencia hay entre `GET /api/animes` y la ruta `/catalogo`.
-4. Nombrá dos validaciones del frontend y explicá por qué el backend también debe validar.
-5. Indicá qué archivos tocarías para cambiar el color de una puntuación y el encuadre de las portadas.
-6. Explicá por qué `RouteGuard` no reemplaza la autorización del backend.
+**Respuesta:** Generalmente, GET consulta; POST crea o solicita una acción; PUT actualiza un recurso; PATCH aplica una modificación parcial; y DELETE elimina. El comportamiento exacto lo define la API.
 
-**Pistas para corregirte:**
+**Dónde encontrarlo:** [`api.js`](../src/services/api.js) define `getAnimes`, `crearSeguimiento`, `actualizarSeguimiento`, `incrementarEpisodio` y `eliminarSeguimiento`.
 
-1. La prop llega de otro componente; el estado es un valor administrado por React que puede cambiar y actualizar la interfaz.
-2. `AnimeCard` llama a `onOpenDetail`; `App` conecta la acción con `useAnimeDetail`; el hook selecciona el anime y solicita detalle y reseñas; `App` renderiza `AnimeDetailModal`.
-3. Una es una solicitud HTTP de datos al backend; la otra identifica una pantalla de la SPA.
-4. Por ejemplo, `required` y un rango de 1 a 10. El cliente puede manipularse, por lo que el servidor debe validar de nuevo.
-5. Ambos ajustes están en `src/index.css`: `--rating-star-color` y `--portada-ajuste`.
-6. El navegador puede ser manipulado; solo el servidor puede hacer cumplir los permisos de sus operaciones.
+### 42. ¿Qué es JSON?
 
-## 8. Ensayo de demostración
+**Respuesta:** Es un formato de texto para intercambiar datos estructurados, usando objetos, arreglos, cadenas, números, booleanos y `null`.
 
-1. Mostrar el catálogo, sus filtros y una ficha técnica.
-2. Iniciar sesión con una cuenta de prueba propia, sin mostrar ni compartir contraseñas.
-3. Agregar un anime a la biblioteca y mostrar su progreso.
-4. Mostrar una reseña y su puntuación; explicar qué validaciones se realizan.
-5. Mostrar dónde están las rutas y señalar que no son los imports.
-6. Abrir `AnimeCard.jsx`, `RatingDisplay.jsx` e `index.css` y explicar qué se reutiliza.
-7. Practicar un cambio visual temporal, comprobarlo y restaurarlo.
-8. En la carpeta del frontend, ejecutar `npm run build` y, si se desea, `node --test tests\api.test.js tests\components.test.js`.
+**Dónde encontrarlo:** [`api.js`](../src/services/api.js) usa `JSON.stringify` para enviar cuerpos y `res.json()` para leer respuestas.
 
-La compilación y las pruebas ayudan a detectar problemas, pero no reemplazan probar el frontend conectado al backend desplegado. No es necesario hacer commits para ensayar localmente.
+### 43. ¿Qué son los códigos de estado HTTP?
+
+**Respuesta:** Son números que informan el resultado de una solicitud. Por ejemplo, 200 indica éxito, 204 éxito sin cuerpo, 401 falta de autenticación válida, 403 acceso denegado y 404 recurso o ruta no encontrada. El detalle depende de la API.
+
+**Dónde encontrarlo:** [`api.js`](../src/services/api.js) trata especialmente los estados 204 y 401 y comprueba `res.ok`.
+
+### 44. ¿Qué son los parámetros de consulta?
+
+**Respuesta:** Son valores incluidos después de `?` en una URL para enviar opciones como filtros, búsqueda o paginación.
+
+**Dónde encontrarlo:** [`CatalogView.jsx`](../src/views/CatalogView.jsx) usa `URLSearchParams` para preparar filtros y página.
+
+### 45. ¿Qué significa que una operación sea asíncrona?
+
+**Respuesta:** Que su resultado se obtiene más tarde, por ejemplo al recibir una respuesta de red. Mientras espera, el navegador puede continuar atendiendo otras tareas.
+
+**Dónde encontrarlo:** `cargarCatalogo` en [`CatalogView.jsx`](../src/views/CatalogView.jsx) espera una solicitud a la API.
+
+### 46. ¿Qué hacen `async` y `await`?
+
+**Respuesta:** Una función `async` devuelve una promesa. `await` espera el resultado de una promesa dentro de esa función; si falla, el error puede tratarse con `catch`.
+
+**Dónde encontrarlo:** [`useAnimeDetail.js`](../src/hooks/useAnimeDetail.js) usa `async` y `await` para obtener detalle y reseñas.
+
+### 47. ¿Para qué sirven `try`, `catch` y `finally`?
+
+**Respuesta:** `try` contiene operaciones que pueden fallar, `catch` trata el error y `finally` ejecuta la limpieza tanto si hubo éxito como si hubo fallo.
+
+**Dónde encontrarlo:** [`CatalogView.jsx`](../src/views/CatalogView.jsx) muestra un error si falla la carga y en `finally` termina el estado de carga.
+
+### 48. ¿Qué es la retroalimentación visual?
+
+**Respuesta:** Es informar al usuario sobre el estado o resultado de una acción: carga, éxito, error o botón deshabilitado, por ejemplo.
+
+**Dónde encontrarlo:** el catálogo muestra “Cargando catálogo...” mientras espera; [`ErrorAlert.jsx`](../src/components/common/ErrorAlert.jsx) presenta mensajes de error.
+
+## 6. Sesión y seguridad
+
+### 49. ¿Qué diferencia hay entre autenticación y autorización?
+
+**Respuesta:** Autenticación es comprobar quién es el usuario. Autorización es decidir qué acciones o recursos puede usar.
+
+**Dónde encontrarlo:** el inicio de sesión se presenta en [`ProfileView.jsx`](../src/views/ProfileView.jsx); [`RouteGuard.jsx`](../src/components/common/RouteGuard.jsx) restringe la vista de administración según el rol.
+
+### 50. ¿Qué es un JWT?
+
+**Respuesta:** Es un token con información que el servidor puede firmar para que luego se verifique su integridad. No debe tratarse como una contraseña ni asumirse que su contenido está cifrado.
+
+**Dónde encontrarlo:** el token recibido al iniciar sesión se guarda en [`ProfileView.jsx`](../src/views/ProfileView.jsx), y [`api.js`](../src/services/api.js) lo envía en la cabecera `Authorization`.
+
+### 51. ¿Qué es `localStorage`?
+
+**Respuesta:** Es un almacenamiento del navegador que conserva datos entre recargas. Es accesible desde JavaScript de la página; por eso un problema como XSS puede poner en riesgo sus contenidos.
+
+**Dónde encontrarlo:** [`useSession.js`](../src/hooks/useSession.js) consulta y elimina el token guardado.
+
+### 52. ¿Por qué ocultar una pantalla no alcanza para protegerla?
+
+**Respuesta:** Porque el código del navegador puede modificarse o ignorarse. El servidor debe validar la identidad y los permisos de cada operación protegida.
+
+**Dónde encontrarlo:** [`App.jsx`](../src/App.jsx) usa `RouteGuard` para la interfaz, pero las operaciones de administración se solicitan a la API mediante [`api.js`](../src/services/api.js).
+
+### 53. ¿Qué es una variable de entorno y por qué `VITE_` no guarda secretos?
+
+**Respuesta:** Es una forma de configurar una aplicación según el entorno. En Vite, las variables con prefijo `VITE_` se exponen al código del cliente, por lo que no deben contener contraseñas ni claves privadas.
+
+**Dónde encontrarlo:** [`api.js`](../src/services/api.js) usa `import.meta.env.VITE_API_URL` como dirección configurable.
+
+## 7. Estilos, herramientas y despliegue
+
+### 54. ¿Qué es CSS?
+
+**Respuesta:** Es el lenguaje que define la presentación visual: colores, tamaños, distribución, espaciado y otros estilos.
+
+**Dónde encontrarlo:** [`src/index.css`](../src/index.css) declara estilos y variables compartidas.
+
+### 55. ¿Qué es una variable CSS?
+
+**Respuesta:** Es una propiedad personalizada, como `--color`, cuyo valor se puede reutilizar con `var(--color)`. Cambiarla puede afectar a todos los estilos que la utilicen.
+
+**Dónde encontrarlo:** [`index.css`](../src/index.css) define `--rating-star-color` y la usa para colorear la puntuación y la estrella.
+
+### 56. ¿Qué es Tailwind CSS?
+
+**Respuesta:** Es una herramienta de estilos basada en clases utilitarias. Cada clase aplica una regla o conjunto pequeño de reglas.
+
+**Dónde encontrarlo:** [`AnimeCard.jsx`](../src/components/anime/AnimeCard.jsx) usa clases como `p-3`, `rounded-2xl` y `flex`.
+
+### 57. ¿Qué significan `cover` y `contain`?
+
+**Respuesta:** Son valores de `object-fit`: `cover` llena el espacio y puede recortar la imagen; `contain` muestra la imagen completa y puede dejar espacios libres.
+
+**Dónde encontrarlo:** `--portada-ajuste` en [`index.css`](../src/index.css) se aplica a `anime-cover`; [`AnimeCover.jsx`](../src/components/anime/AnimeCover.jsx) usa esa clase.
+
+### 58. ¿Qué es Vite?
+
+**Respuesta:** Es una herramienta que proporciona un servidor de desarrollo y genera una versión compilada de la aplicación para producción.
+
+**Dónde encontrarlo:** los comandos `dev` y `build` están en [`package.json`](../package.json).
+
+### 59. ¿Qué diferencia hay entre desarrollo y producción?
+
+**Respuesta:** En desarrollo se trabaja con herramientas que facilitan ver cambios y errores. Para producción se genera una versión preparada para ser distribuida por un servicio de hosting.
+
+**Dónde encontrarlo:** `npm run dev` inicia Vite; `npm run build` genera la compilación, según [`package.json`](../package.json).
+
+### 60. ¿Por qué una SPA desplegada puede necesitar reescrituras?
+
+**Respuesta:** Al abrir directamente una ruta, el servidor de hosting debe entregar el documento principal para que la aplicación cliente pueda interpretar la URL. La configuración depende del hosting.
+
+**Dónde encontrarlo:** [`vercel.json`](../vercel.json) reescribe las rutas hacia `index.html` para Vercel.
+
+## 8. Ejercicios para practicar
+
+Sin mirar las respuestas, elegí un archivo real y explicá:
+
+1. Un componente, una prop y un estado. ¿Cuál es la diferencia?
+2. Un `map`, un `key` y un renderizado condicional. ¿Para qué sirve cada uno?
+3. Un formulario controlado, su evento y una validación.
+4. Una solicitud asíncrona: dónde empieza, qué espera y qué se muestra si falla.
+5. Una ruta de la SPA y un endpoint de la API. ¿Por qué no son lo mismo?
+6. Dónde se guarda el token, cómo se envía y quién debe verificar los permisos.
+7. Una variable CSS y dos lugares donde una pieza visual se reutiliza.
+8. Una clase responsive y qué ocurre al cambiar el tamaño de pantalla.
+
+**Consejo para responder:** empezá por la definición general, señalá el ejemplo concreto y explicá qué hace en este proyecto. No compartas contraseñas ni tokens durante la demostración.
