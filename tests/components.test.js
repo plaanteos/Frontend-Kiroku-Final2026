@@ -18,6 +18,15 @@ let AnimeFormModal;
 let GenerosPatchModal;
 let AdminHeader;
 let AdminView;
+let LibraryButton;
+let RatingInput;
+let SpoilerBadge;
+let ErrorAlert;
+let EmissionOptions;
+let AdminSearch;
+let AnimeCard;
+let RatingDisplay;
+let Button;
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
@@ -32,6 +41,15 @@ before(async () => {
   ({ default: GenerosPatchModal } = await server.ssrLoadModule('/src/components/admin/GenerosPatchModal.jsx'));
   ({ default: AdminHeader } = await server.ssrLoadModule('/src/components/admin/AdminHeader.jsx'));
   ({ default: AdminView } = await server.ssrLoadModule('/src/views/AdminView.jsx'));
+  ({ default: LibraryButton } = await server.ssrLoadModule('/src/components/common/LibraryButton.jsx'));
+  ({ default: RatingInput } = await server.ssrLoadModule('/src/components/common/RatingInput.jsx'));
+  ({ default: SpoilerBadge } = await server.ssrLoadModule('/src/components/common/SpoilerBadge.jsx'));
+  ({ default: ErrorAlert } = await server.ssrLoadModule('/src/components/common/ErrorAlert.jsx'));
+  ({ default: EmissionOptions } = await server.ssrLoadModule('/src/components/common/EmissionOptions.jsx'));
+  ({ default: AdminSearch } = await server.ssrLoadModule('/src/components/common/AdminSearch.jsx'));
+  ({ default: AnimeCard } = await server.ssrLoadModule('/src/components/anime/AnimeCard.jsx'));
+  ({ default: RatingDisplay } = await server.ssrLoadModule('/src/components/common/RatingDisplay.jsx'));
+  ({ default: Button } = await server.ssrLoadModule('/src/components/common/Button.jsx'));
 });
 
 after(async () => {
@@ -119,12 +137,14 @@ test('los tres modales conservan sus contenidos y condiciones de apertura', () =
   }));
   assert.match(detail, /Serie/);
   assert.match(detail, /Acción/);
+  assert.match(detail, /Añadir a mi Biblioteca/);
   assert.equal(renderToStaticMarkup(React.createElement(AnimeDetailModal, { anime, isOpen: false })), '');
 
   const form = renderToStaticMarkup(React.createElement(AnimeFormModal, {
     isOpen: true, animeForm: { titulo: '', generos: [] }, generos: [],
   }));
   assert.match(form, /Nueva Serie en Catálogo/);
+  assert.match(form, /value="En emisión"/);
   assert.equal(renderToStaticMarkup(React.createElement(AnimeFormModal, { isOpen: false })), '');
 
   const genres = renderToStaticMarkup(React.createElement(GenerosPatchModal, { anime, generos: [] }));
@@ -177,4 +197,99 @@ test('la administración muestra el catálogo inicial y sus acciones', () => {
   assert.match(html, /Panel de Administración/);
   assert.match(html, /Crear Serie/);
   assert.match(html, /Importar MAL/);
+});
+
+test('el botón de biblioteca ejecuta la acción solo si el anime no está agregado', () => {
+  let calls = 0;
+  const add = () => { calls += 1; };
+  const available = LibraryButton({ isAdded: false, onAdd: add });
+  assert.equal(available.props.disabled, false);
+  available.props.onClick();
+  assert.equal(calls, 1);
+  assert.match(renderToStaticMarkup(available), /\+ Biblioteca/);
+
+  const added = LibraryButton({ isAdded: true, onAdd: add, variant: 'detail' });
+  assert.equal(added.props.disabled, true);
+  added.props.onClick();
+  assert.equal(calls, 1);
+  assert.match(renderToStaticMarkup(added), /En tu Biblioteca/);
+  assert.match(renderToStaticMarkup(React.createElement(LibraryButton, { variant: 'detail' })), /Añadir a mi Biblioteca/);
+});
+
+test('el selector de puntuación mantiene los límites y comunica el valor editado', () => {
+  let selected;
+  for (const editing of [false, true]) {
+    const tree = RatingInput({ value: 7, onChange: (value) => { selected = value; }, editing });
+    const range = tree.props.children[1];
+    assert.equal(range.props.min, '1');
+    assert.equal(range.props.max, '10');
+    assert.equal(range.props.value, 7);
+    range.props.onChange({ target: { value: '4' } });
+    assert.equal(selected, '4');
+    assert.match(renderToStaticMarkup(tree), editing ? /Modificar Calificación/ : /Calificación \(1 al 10\)/);
+  }
+});
+
+test('el aviso de spoilers conserva sus variantes y el estado sin spoilers', () => {
+  assert.match(renderToStaticMarkup(React.createElement(SpoilerBadge, { spoiler: true })), /Contiene spoilers/);
+  assert.match(renderToStaticMarkup(React.createElement(SpoilerBadge, { spoiler: false })), /Sin spoilers/);
+  assert.match(renderToStaticMarkup(React.createElement(SpoilerBadge, { spoiler: true, compact: true })), /Contiene spoilers/);
+  assert.equal(renderToStaticMarkup(React.createElement(SpoilerBadge, { spoiler: false, compact: true })), '');
+});
+
+test('las alertas, estados de emisión y buscadores comparten su contenido', () => {
+  assert.equal(renderToStaticMarkup(React.createElement(ErrorAlert, { message: '' })), '');
+  assert.match(renderToStaticMarkup(React.createElement(ErrorAlert, { message: 'Error de prueba', variant: 'adminUser' })), /Error de prueba/);
+  const options = renderToStaticMarkup(React.createElement(EmissionOptions));
+  assert.match(options, /value="Finalizado"/);
+  assert.match(options, /value="En emisión"/);
+  assert.match(options, /value="Por estrenar"/);
+  let value;
+  const search = AdminSearch({ value: '', onChange: (next) => { value = next; }, placeholder: 'Buscar', className: 'max-w-sm' });
+  search.props.children[1].props.onChange({ target: { value: 'Naruto' } });
+  assert.equal(value, 'Naruto');
+});
+
+test('la tarjeta muestra los datos y dirige sus acciones al anime correspondiente', () => {
+  const anime = { _id: '42', titulo: 'Serie', generos: ['Acción'], calificacionPromedio: 8, totalEpisodios: 12 };
+  let added;
+  let opened;
+  const card = AnimeCard({
+    anime, isAdded: false,
+    onAddToLibrary: (...args) => { added = args; },
+    onOpenDetail: (value) => { opened = value; },
+  });
+  const actions = card.props.children[2].props.children;
+  actions[0].props.onAdd();
+  actions[1].props.onClick();
+  assert.deepEqual(added, ['42', 'Serie']);
+  assert.equal(opened, anime);
+  const html = renderToStaticMarkup(card);
+  assert.match(html, /Serie/);
+  assert.match(html, /Acción/);
+  assert.match(html, /12 ep/);
+  assert.match(html, /rating-display/);
+  assert.match(renderToStaticMarkup(React.createElement(AnimeCard, { anime: { _id: '2' } })), /Sin géneros/);
+});
+
+test('las puntuaciones presentan valor y estrella en un mismo contenedor de color', () => {
+  for (const props of [{ value: 0 }, { value: 8, max: 10, icon: true }, { value: 7, icon: true, trailingStar: true }]) {
+    const html = renderToStaticMarkup(React.createElement(RatingDisplay, props));
+    assert.match(html, /rating-display/);
+    assert.match(html, new RegExp(String(props.value)));
+    assert.match(html, props.icon ? /rating-star-icon/ : /rating-star/);
+    if (props.max) assert.match(html, /8 \/ 10/);
+    if (props.trailingStar) assert.match(html, /★/);
+  }
+});
+
+test('el botón compartido conserva sus variantes, tipo y acción', () => {
+  let calls = 0;
+  const button = Button({ type: 'submit', variant: 'warning', disabled: true, onClick: () => { calls += 1; } });
+  assert.equal(button.props.type, 'submit');
+  assert.equal(button.props.disabled, true);
+  assert.match(button.props.className, /bg-amber-400/);
+  button.props.onClick();
+  assert.equal(calls, 1);
+  assert.match(Button({}).props.className, /bg-purple-600/);
 });

@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
+import Button from '../components/common/Button';
 
 export default function NotFoundView({ pathname = '', onGoHome }) {
   return (
@@ -28,13 +29,13 @@ export default function NotFoundView({ pathname = '', onGoHome }) {
         </div>
 
         {/* Action button */}
-        <button
+        <Button
           onClick={onGoHome}
-          className="w-full sm:w-auto px-8 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-lg shadow-purple-600/30"
+          className="w-full sm:w-auto px-8 py-2.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-lg shadow-purple-600/30"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Volver al Catálogo</span>
-        </button>
+        </Button>
       </div>
     </div>
   );

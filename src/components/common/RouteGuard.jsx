@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
+import Button from './Button';
 
 /**
  * RouteGuard - Protege vistas según el rol requerido del usuario
@@ -29,13 +30,13 @@ export default function RouteGuard({ user, requiredRole = 'ADMIN', children, onR
         </p>
       </div>
 
-      <button
+      <Button
         onClick={onRedirect}
-        className="mt-2 px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-purple-600/30"
+        className="mt-2 px-6 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-purple-600/30"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Volver al Catálogo</span>
-      </button>
+      </Button>
     </div>
   );
 }

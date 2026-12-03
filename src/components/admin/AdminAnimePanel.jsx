@@ -1,8 +1,10 @@
 import React from 'react';
-import { Plus, Trash2, Edit, Download, RefreshCw, Search } from 'lucide-react';
-import RatingStar from '../common/RatingStar';
+import { Plus, Trash2, Edit, Download, RefreshCw } from 'lucide-react';
+import RatingDisplay from '../common/RatingDisplay';
+import Button from '../common/Button';
 import AnimeCover from '../anime/AnimeCover';
 import GenreBadge from '../anime/GenreBadge';
+import AdminSearch from '../common/AdminSearch';
 
 export default function AdminAnimePanel({ state }) {
   const {
@@ -14,13 +16,13 @@ export default function AdminAnimePanel({ state }) {
     <div className="flex flex-col gap-6">
       {/* Barra de herramientas superior */}
       <div className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-2xl bg-superficie-admin border border-[#1e2338]">
-        <button
+        <Button
           onClick={handleOpenCreate}
-          className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-2 shadow-lg shadow-purple-600/25 transition-all cursor-pointer"
+          className="px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 shadow-lg shadow-purple-600/25 transition-all cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Crear Serie</span>
-        </button>
+        </Button>
 
         {/* Ingest Assistant */}
         <form onSubmit={handleImport} className="flex items-center gap-2">
@@ -31,28 +33,25 @@ export default function AdminAnimePanel({ state }) {
             placeholder="Nombre o ID MyAnimeList..."
             className="bg-profundo border border-[#23273e] focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none w-64 transition-colors"
           />
-          <button
+          <Button
             type="submit"
             disabled={isImporting}
-            className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
+            variant="warning"
+            className="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shadow-sm"
           >
             {isImporting ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
             <span>Importar MAL</span>
-          </button>
+          </Button>
         </form>
       </div>
 
       {/* Buscador dentro del catálogo */}
-      <div className="flex items-center bg-superficie-admin border border-[#1e2338] rounded-xl px-4 py-2.5 text-xs text-white max-w-sm">
-        <Search className="w-4 h-4 text-slate-400 mr-2 flex-shrink-0" />
-        <input
-          type="text"
-          value={busquedaAnime}
-          onChange={(e) => setBusquedaAnime(e.target.value)}
-          placeholder="Filtrar por título..."
-          className="bg-transparent border-none text-white focus:outline-none w-full placeholder-slate-500"
-        />
-      </div>
+      <AdminSearch
+        value={busquedaAnime}
+        onChange={setBusquedaAnime}
+        placeholder="Filtrar por título..."
+        className="max-w-sm"
+      />
 
       {/* Tabla de animes */}
       <div className="rounded-2xl bg-superficie-admin border border-[#1e2338] overflow-hidden">
@@ -100,8 +99,8 @@ export default function AdminAnimePanel({ state }) {
                     {a.estadoEmision}
                   </td>
 
-                  <td className="px-4 py-3.5 font-bold text-amber-400">
-                    {a.calificacionPromedio || 0} <RatingStar />
+                  <td className="px-4 py-3.5 font-bold">
+                    <RatingDisplay value={a.calificacionPromedio || 0} />
                   </td>
 
                   <td className="px-6 py-3.5 text-right">

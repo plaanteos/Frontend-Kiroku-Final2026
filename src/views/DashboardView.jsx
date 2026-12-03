@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BarChart3, Clock, CheckCircle, Flame, Trophy } from 'lucide-react';
 import RatingStar from '../components/common/RatingStar';
+import RatingDisplay from '../components/common/RatingDisplay';
 import RankingList from '../components/anime/RankingList';
 import RefreshButton from '../components/common/RefreshButton';
 import { kirokuApi } from '../services/api';
@@ -179,7 +180,7 @@ export default function DashboardView({ user, onShowToast, onOpenDetail }) {
             onOpenDetail={onOpenDetail}
             renderValue={(anime) => (
               <div className="flex items-center gap-2 text-xs">
-                <span className="font-bold text-amber-400">{anime.calificacionPromedio || 0} <RatingStar /></span>
+                <RatingDisplay value={anime.calificacionPromedio || 0} className="font-bold" />
                 <span className="text-[10px] text-slate-500">({anime.totalResenas || 0} reseñas)</span>
               </div>
             )}

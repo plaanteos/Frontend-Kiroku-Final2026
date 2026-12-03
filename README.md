@@ -153,20 +153,23 @@ En `src/index.css`, dentro de `:root`, están los valores compartidos. Cada colo
 | `--fondo-admin` | Fondo de los paneles de administración | `30 41 59` |
 | `--fondo-profundo` | Fondo oscuro de campos, menú lateral y otras zonas | `15 23 42` |
 | `--portada-ajuste` | Cómo se adapta la imagen de portada al espacio disponible | `contain` muestra la imagen completa; `cover` recorta para llenar el espacio |
-| `--rating-star-color` | Color de las estrellas de puntuación | `silver` |
+| `--rating-star-color` | Color compartido de las estrellas y los números de puntuación | `silver` |
 
 Por ejemplo, cambiar `--fondo-pagina: 8 9 15;` por `--fondo-pagina: 30 41 59;` modifica el fondo sin editar las vistas. Las clases de Tailwind `bg-fondo`, `bg-superficie`, `bg-superficie-admin` y `bg-profundo` usan esos valores. Los botones, estados, acentos y bordes tienen colores propios y no cambian con estas variables.
 
 Las portadas del catálogo, ficha, biblioteca, ranking y administración usan `AnimeCover`. El tamaño y la forma de cada presentación permanecen definidos en la vista correspondiente; `--portada-ajuste` controla el encuadre de todas ellas. Los avatares, el logo y la imagen 404 son imágenes diferentes y no usan ese ajuste.
 
-Para mostrar una estrella, importar `RatingStar` desde `src/components/common/RatingStar.jsx`: usar `<RatingStar />` para el símbolo o `<RatingStar icon className="w-3 h-3" />` para el icono. Para cambiar el color de todas estas estrellas, reemplazar `initial` en `--rating-star-color` de `src/index.css` por un color, por ejemplo `silver`. El valor inicial conserva los colores originales de cada contexto. Las opciones del selector nativo utilizan la constante de texto `RATING_STAR` y heredan el color del selector, ya que no admiten estilos separados para la estrella.
+`RatingDisplay` reúne el número y la estrella: cambiar `--rating-star-color` en `src/index.css` modifica ambos a la vez. `RatingStar` también se utiliza para la estrella sin número del título de ranking. Las opciones del selector nativo utilizan la constante de texto `RATING_STAR` y heredan el color del selector, ya que no admiten estilos separados para la estrella.
 
 Otros componentes reutilizables:
 
-- `AnimeCover`: portada con imagen alternativa o la opción de ocultarla si falla.
+- `AnimeCard` reúne la portada, puntuación, géneros y acciones de cada resultado del catálogo. `AnimeCover` muestra la portada y gestiona errores de carga.
+- `RatingDisplay` comparte la estrella y el número; `Button` centraliza los colores de las variantes `primary`, `warning`, `success` y `catalog`.
 - `GenreBadge`, `UserAvatar` y `AdminBadge`: etiquetas y avatares con variantes según el contexto.
 - `Modal`: estructura compartida para las ventanas de detalle y administración; el cierre al tocar el fondo es opcional.
 - `RefreshButton`, `RankingList` y `BrandLogo`: botón de actualización, lista de ranking y marca.
+- `LibraryButton`, `ErrorAlert`, `RatingInput` y `SpoilerBadge`: acciones de biblioteca, errores, selección de puntuación y avisos de spoilers.
+- `EmissionOptions` y `AdminSearch`: estados de emisión y buscadores reutilizados en la administración.
 
 Los componentes se importan en las vistas donde se usan; sus datos y acciones se reciben mediante propiedades. Para comprobar sus variantes y comportamientos, ejecutar `node --test tests/components.test.js` desde la carpeta del frontend.
 

@@ -1,6 +1,8 @@
 import React from 'react';
-import { Plus, Check, X, MessageSquare } from 'lucide-react';
-import RatingStar from '../common/RatingStar';
+import { X, MessageSquare } from 'lucide-react';
+import RatingDisplay from '../common/RatingDisplay';
+import LibraryButton from '../common/LibraryButton';
+import SpoilerBadge from '../common/SpoilerBadge';
 import UserAvatar from '../common/UserAvatar';
 import AdminBadge from '../common/AdminBadge';
 import Modal from '../common/Modal';
@@ -44,9 +46,8 @@ export default function AnimeDetailModal({
               {anime.tituloOriginal && (
                 <p className="text-xs text-slate-400 italic mt-0.5">{anime.tituloOriginal}</p>
               )}
-              <div className="flex items-center gap-2 text-xs font-bold text-amber-400 mt-1">
-                <RatingStar icon className="w-3.5 h-3.5" />
-                <span>{anime.calificacionPromedio || 0} <RatingStar /></span>
+              <div className="flex items-center gap-2 text-xs font-bold mt-1">
+                <RatingDisplay value={anime.calificacionPromedio || 0} icon trailingStar iconClassName="w-3.5 h-3.5" />
                 <span className="text-slate-500 font-normal">({anime.totalResenas || 0} reseñas)</span>
               </div>
             </div>
@@ -148,14 +149,10 @@ export default function AnimeDetailModal({
                       </span>
                     </div>
 
-                    <span className="font-bold text-amber-400">{r.calificacion} / 10 <RatingStar /></span>
+                    <RatingDisplay value={r.calificacion} max={10} className="font-bold" />
                   </div>
 
-                  {r.spoiler && (
-                    <span className="text-[10px] font-semibold text-rose-400 bg-rose-950/30 px-2 py-0.5 rounded border border-rose-900/30 w-fit">
-                      ⚠️ Contiene spoilers
-                    </span>
-                  )}
+                  <SpoilerBadge spoiler={r.spoiler} compact />
 
                   <p className="text-slate-300 text-xs leading-relaxed">{r.texto}</p>
                 </div>
@@ -172,18 +169,11 @@ export default function AnimeDetailModal({
 
         {/* Acciones inferiores */}
         <div className="flex items-center gap-3 pt-2 border-t border-[#1b1f33]">
-          <button
-            disabled={isAlreadyInLibrary}
-            onClick={() => !isAlreadyInLibrary && onAddToLibrary(anime._id, anime.titulo)}
-            className={`flex-1 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-colors ${
-              isAlreadyInLibrary
-                ? 'bg-lime-400 text-slate-950 font-bold opacity-90 cursor-default'
-                : 'bg-purple-600 hover:bg-purple-500 text-white cursor-pointer shadow-lg shadow-purple-600/30'
-            }`}
-          >
-            {isAlreadyInLibrary ? <Check className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-            <span>{isAlreadyInLibrary ? 'En tu Biblioteca' : 'Añadir a mi Biblioteca'}</span>
-          </button>
+          <LibraryButton
+            variant="detail"
+            isAdded={isAlreadyInLibrary}
+            onAdd={() => onAddToLibrary(anime._id, anime.titulo)}
+          />
           <button
             onClick={onClose}
             className="px-4 sm:px-5 py-2.5 rounded-xl bg-[#1b1f33] hover:bg-[#282e4a] text-slate-300 text-xs font-medium transition-colors cursor-pointer"

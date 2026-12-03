@@ -1,6 +1,7 @@
 import React from 'react';
-import { Plus, Trash2, RefreshCw, Check, X, AlertTriangle } from 'lucide-react';
+import { Plus, Trash2, RefreshCw, Check, X } from 'lucide-react';
 import RefreshButton from '../common/RefreshButton';
+import ErrorAlert from '../common/ErrorAlert';
 
 export default function AdminGenresPanel({ state }) {
   const {
@@ -39,12 +40,7 @@ export default function AdminGenresPanel({ state }) {
           </button>
         </form>
 
-        {errorGenero && (
-          <div className="p-3.5 rounded-xl bg-rose-950/30 border border-rose-800/40 text-xs text-rose-300 flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-            <span>{errorGenero}</span>
-          </div>
-        )}
+        <ErrorAlert message={errorGenero} variant="adminGenre" />
       </div>
 
       {/* Lista de géneros con diseño editorial */}

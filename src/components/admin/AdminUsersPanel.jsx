@@ -1,8 +1,10 @@
 import React from 'react';
-import { Trash2, Search, Crown, AlertTriangle } from 'lucide-react';
+import { Trash2, Crown } from 'lucide-react';
 import UserAvatar from '../common/UserAvatar';
 import AdminBadge from '../common/AdminBadge';
 import RefreshButton from '../common/RefreshButton';
+import ErrorAlert from '../common/ErrorAlert';
+import AdminSearch from '../common/AdminSearch';
 
 export default function AdminUsersPanel({ state }) {
   const {
@@ -43,16 +45,12 @@ export default function AdminUsersPanel({ state }) {
 
       {/* Barra de búsqueda de usuarios */}
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center bg-superficie-admin border border-[#1e2338] rounded-xl px-4 py-2.5 text-xs text-white w-full sm:w-80">
-          <Search className="w-4 h-4 text-slate-400 mr-2 flex-shrink-0" />
-          <input
-            type="text"
-            value={busquedaUsuario}
-            onChange={(e) => setBusquedaUsuario(e.target.value)}
-            placeholder="Buscar por nombre o correo..."
-            className="bg-transparent border-none text-white focus:outline-none w-full placeholder-slate-500"
-          />
-        </div>
+        <AdminSearch
+          value={busquedaUsuario}
+          onChange={setBusquedaUsuario}
+          placeholder="Buscar por nombre o correo..."
+          className="w-full sm:w-80"
+        />
 
         <RefreshButton
           onClick={cargarUsuarios}
@@ -64,12 +62,7 @@ export default function AdminUsersPanel({ state }) {
         </RefreshButton>
       </div>
 
-      {errorUsuario && (
-        <div className="p-4 rounded-xl bg-rose-950/30 border border-rose-800/40 text-xs text-rose-300 flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-          <span>{errorUsuario}</span>
-        </div>
-      )}
+      <ErrorAlert message={errorUsuario} variant="adminUser" />
 
       {/* Tabla de usuarios */}
       <div className="rounded-2xl bg-superficie-admin border border-[#1e2338] overflow-hidden">

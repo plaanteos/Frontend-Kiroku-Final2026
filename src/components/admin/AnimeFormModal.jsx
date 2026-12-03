@@ -1,5 +1,7 @@
 import React from 'react';
 import Modal from '../common/Modal';
+import Button from '../common/Button';
+import EmissionOptions from '../common/EmissionOptions';
 
 /**
  * Modal para dar de alta o editar una serie del catálogo oficial
@@ -89,9 +91,7 @@ export default function AnimeFormModal({
                 onChange={(e) => setAnimeForm({ ...animeForm, estadoEmision: e.target.value })}
                 className="bg-profundo border border-[#23273e] rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none"
               >
-                <option value="Finalizado">Finalizado</option>
-                <option value="En emisión">En emisión</option>
-                <option value="Por estrenar">Por estrenar</option>
+                <EmissionOptions />
               </select>
             </div>
           </div>
@@ -126,12 +126,12 @@ export default function AnimeFormModal({
             >
               Cancelar
             </button>
-            <button
+            <Button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs cursor-pointer shadow-md"
+              className="px-5 py-2 rounded-xl font-bold text-xs cursor-pointer shadow-md"
             >
               {isEditing ? 'Guardar Cambios' : 'Crear Serie'}
-            </button>
+            </Button>
           </div>
         </form>
     </Modal>

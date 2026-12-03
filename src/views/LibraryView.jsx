@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Plus, Minus, Trash2, BookOpen, CheckCircle, Clock, Edit3, MessageSquare, LogIn } from 'lucide-react';
 import AnimeCover from '../components/anime/AnimeCover';
 import RefreshButton from '../components/common/RefreshButton';
+import Button from '../components/common/Button';
 import { kirokuApi } from '../services/api';
 
 export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryChange, onNavigate }) {
@@ -94,13 +95,13 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
         <p className="text-xs text-slate-400 max-w-md">
           Guarda tus animes favoritos, marca tu progreso capítulo a capítulo y sincroniza tus historias. Ve a la sección "Mi Perfil" para ingresar con tus credenciales.
         </p>
-        <button
+        <Button
           onClick={() => onNavigate && onNavigate('perfil')}
-          className="mt-2 px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-purple-600/30"
+          className="mt-2 px-6 py-2.5 rounded-xl font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer shadow-lg shadow-purple-600/30"
         >
           <LogIn className="w-4 h-4" />
           <span>Iniciar Sesión</span>
-        </button>
+        </Button>
       </div>
     );
   }
@@ -206,15 +207,15 @@ export default function LibraryView({ onShowToast, onOpenReviewModal, onLibraryC
                 >
                   <Minus className="w-3.5 h-3.5" />
                 </button>
-                <button
+                <Button
                   onClick={() => handleIncrement(item)}
                   disabled={totalEps > 0 && item.episodioActual >= totalEps}
-                  className="px-3 h-8 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:opacity-30 text-white text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer shadow-md"
+                  className="px-3 h-8 rounded-lg disabled:opacity-30 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer shadow-md"
                   title="Sumar +1 capítulo"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>+1 Cap</span>
-                </button>
+                </Button>
               </div>
 
               {/* Review & Delete actions */}

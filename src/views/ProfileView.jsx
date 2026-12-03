@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { User, LogIn, UserPlus, Image, Check, AlertTriangle, ChevronDown, ChevronUp, LogOut, Eye, EyeOff } from 'lucide-react';
+import { User, LogIn, UserPlus, Image, Check, ChevronDown, ChevronUp, LogOut, Eye, EyeOff } from 'lucide-react';
 import { kirokuApi } from '../services/api';
 import AdminBadge from '../components/common/AdminBadge';
+import ErrorAlert from '../components/common/ErrorAlert';
+import Button from '../components/common/Button';
 
 export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout }) {
   const [tab, setTab] = useState('login'); // 'login' or 'registro'
@@ -143,12 +145,7 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
               </button>
             </div>
 
-            {errorMsg && (
-              <div className="p-3 rounded-xl bg-rose-950/40 border border-rose-800/40 flex items-center justify-center gap-2 text-xs text-rose-300 text-center">
-                <AlertTriangle className="w-4 h-4 flex-shrink-0" />
-                <span>{errorMsg}</span>
-              </div>
-            )}
+            <ErrorAlert message={errorMsg} variant="profile" />
 
             <form onSubmit={handleAuth} className="flex flex-col gap-4">
               {tab === 'registro' && (
@@ -200,13 +197,13 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                 </div>
               </div>
 
-              <button
+              <Button
                 type="submit"
                 disabled={loading}
-                className="mt-2 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition-colors disabled:opacity-50 cursor-pointer shadow-md"
+                className="mt-2 py-2.5 rounded-xl font-semibold text-xs transition-colors disabled:opacity-50 cursor-pointer shadow-md"
               >
                 {loading ? 'Cargando...' : tab === 'login' ? 'Ingresar' : 'Crear Cuenta'}
-              </button>
+              </Button>
             </form>
           </div>
         ) : (
@@ -284,13 +281,13 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                       >
                         Cancelar
                       </button>
-                      <button
+                      <Button
                         type="submit"
                         disabled={guardando}
-                        className="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold cursor-pointer"
+                        className="px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer"
                       >
                         {guardando ? 'Guardando...' : 'Guardar'}
-                      </button>
+                      </Button>
                     </div>
                   </form>
                 )}
@@ -345,13 +342,13 @@ export default function ProfileView({ user, onUserUpdate, onShowToast, onLogout 
                       >
                         Cancelar
                       </button>
-                      <button
+                      <Button
                         type="submit"
                         disabled={guardando}
-                        className="px-4 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold cursor-pointer"
+                        className="px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer"
                       >
                         {guardando ? 'Guardando...' : 'Guardar Avatar'}
-                      </button>
+                      </Button>
                     </div>
                   </form>
                 )}

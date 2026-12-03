@@ -7,30 +7,31 @@
     object-fit: var(--portada-ajuste);
   }
 
+  .rating-display,
   .rating-star {
-    color: var(--rating-star-color, currentColor);
+    color: var(--rating-star-color);
   }
 
   .rating-star-icon {
-    color: var(--rating-star-color, #fbbf24);
+    color: var(--rating-star-color);
     fill: currentColor;
   }
 }
 
 @layer base {
   :root {
-    --fondo-pagina: 8 9 15;
-    --fondo-superficie: 18 20 34;
-    --fondo-admin: 17 19 31;
-    --fondo-profundo: 9 10 16;
+    --fondo-pagina: 31 7 19;
+    --fondo-superficie: 27 18 38;
+    --fondo-admin: 38 17 35;
+    --fondo-profundo: 30 8 20;
     --portada-ajuste: cover;
-    --rating-star-color: initial;
+    --rating-star-color: #9c9a94;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: rgb(var(--fondo-pagina));
-    color: #f1f5f9;
+    color: #a02443;
   }
 
   /* Custom scrollbar */
@@ -42,10 +43,10 @@
     background: rgb(var(--fondo-profundo));
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e2235;
+    background: #591027;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #333a56;
+    background: #e71f58;
   }
-}
+} 

@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { MessageSquare, Send, Trash2, Edit, ShieldAlert, ShieldCheck } from 'lucide-react';
-import RatingStar, { RATING_STAR } from '../components/common/RatingStar';
+import { MessageSquare, Send, Trash2, Edit } from 'lucide-react';
+import { RATING_STAR } from '../components/common/RatingStar';
+import RatingDisplay from '../components/common/RatingDisplay';
+import Button from '../components/common/Button';
+import RatingInput from '../components/common/RatingInput';
+import SpoilerBadge from '../components/common/SpoilerBadge';
 import UserAvatar from '../components/common/UserAvatar';
 import AdminBadge from '../components/common/AdminBadge';
 import { isAdminReviewAuthor, sameReviewAuthor } from '../utils/reviewAuthor';
@@ -185,21 +189,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
 
             {/* Score 1 to 10 */}
             <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-300">Calificación (1 al 10):</span>
-                <span className="font-black text-amber-400 text-sm flex items-center gap-1">
-                  <RatingStar icon className="w-3.5 h-3.5" />
-                  {calificacion} / 10
-                </span>
-              </div>
-              <input
-                type="range"
-                min="1"
-                max="10"
-                value={calificacion}
-                onChange={(e) => setCalificacion(e.target.value)}
-                className="w-full accent-purple-500 cursor-pointer"
-              />
+              <RatingInput value={calificacion} onChange={setCalificacion} />
             </div>
 
             {/* Content text */}
@@ -227,14 +217,14 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
               <span>Advertir que esta reseña contiene spoilers</span>
             </label>
 
-            <button
+            <Button
               type="submit"
               disabled={submitting}
-              className="py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-purple-600/30"
+              className="py-2.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-lg shadow-purple-600/30"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{submitting ? 'Publicando...' : 'Publicar Reseña'}</span>
-            </button>
+            </Button>
           </form>
         </div>
 
@@ -291,7 +281,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                           ? 'bg-amber-400/20 border border-amber-400/50 text-amber-300 font-extrabold'
                           : 'bg-[#252818] border border-[#484e27] text-lime-400'
                       }`}>
-                        {rev.calificacion} / 10 <RatingStar />
+                        <RatingDisplay value={rev.calificacion} max={10} />
                       </div>
 
                       {!isEditingThis && (esAutor || puedeEliminar) && (
@@ -322,18 +312,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                   {/* Edit Form or Display Text */}
                   {isEditingThis ? (
                     <form onSubmit={handleSaveEdit} className="flex flex-col gap-3 pt-2 border-t border-[#1b1f33]">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="text-slate-300">Modificar Calificación:</span>
-                        <span className="font-bold text-amber-400">{editCalificacion} / 10 <RatingStar /></span>
-                      </div>
-                      <input
-                        type="range"
-                        min="1"
-                        max="10"
-                        value={editCalificacion}
-                        onChange={(e) => setEditCalificacion(e.target.value)}
-                        className="w-full accent-purple-500"
-                      />
+                      <RatingInput value={editCalificacion} onChange={setEditCalificacion} editing />
 
                       <textarea
                         required
@@ -362,13 +341,13 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                         >
                           Cancelar
                         </button>
-                        <button
+                        <Button
                           type="submit"
                           disabled={savingEdit}
-                          className="px-3.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold cursor-pointer"
+                          className="px-3.5 py-1 rounded-lg text-xs font-semibold cursor-pointer"
                         >
                           {savingEdit ? 'Guardando...' : 'Guardar Cambios'}
-                        </button>
+                        </Button>
                       </div>
                     </form>
                   ) : (
@@ -377,17 +356,7 @@ export default function ReviewsView({ onShowToast, user, initialAnimeId }) {
                         {rev.texto}
                       </p>
 
-                      {rev.spoiler ? (
-                        <div className="flex items-center gap-1.5 text-[10px] text-rose-400">
-                          <ShieldAlert className="w-3 h-3" />
-                          <span>Contiene spoilers</span>
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-1.5 text-[10px] text-slate-500">
-                          <ShieldCheck className="w-3 h-3" />
-                          <span>Sin spoilers</span>
-                        </div>
-                      )}
+                      <SpoilerBadge spoiler={rev.spoiler} />
                     </>
                   )}
                 </div>
